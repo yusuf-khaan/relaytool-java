@@ -280,10 +280,7 @@ public class MainService {
                 "featureTitle", workflowRequestsDTO.trigger(),
                 "featureDescription", workflowRequestsDTO.description());
         String[] foundingMembers = {
-                "khanyusuf0966@gmail.com",
-                "dmanuj663@gmail.com",
-                "ishanjaiswal567@gmail.com",
-                "ashutoshsaxena145@gmail.com"
+                "khanyusuf0966@gmail.com"
         };
         mailAbs.sendTemplateMail(
                 foundingMembers,
