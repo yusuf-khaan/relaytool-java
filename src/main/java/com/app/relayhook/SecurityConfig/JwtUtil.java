@@ -102,8 +102,6 @@ public class JwtUtil {
     }
 
     public String generateLocalStorageTokens(String email, Map<String, String> customClaims) {
-        log.info("email is  " + email);
-        log.info("customClaims is  " + customClaims);
         JwtBuilder builder = Jwts.builder()
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 60)) // 1 hour

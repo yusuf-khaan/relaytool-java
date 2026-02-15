@@ -3,6 +3,7 @@ package com.app.relayhook.Controller;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.boot.autoconfigure.graphql.GraphQlProperties.Http;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -59,6 +60,13 @@ public class MainController {
         return mainService.getUserWorkflows(request, search, pageable);
     }
 
+    @GetMapping("/get-official-workflows")
+    public Page<WorkflowResponseDTO> getOfficialWorkflows(HttpServletRequest request,
+            @RequestParam(required = false) String search,
+            @PageableDefault(size = 10) Pageable pageable) {
+        return mainService.getOfficialWorkflows(request, search, pageable);
+    }
+
     @GetMapping("/get-workflow-analysis/{id}")
     public Map<String, Object> getWorkflowAnalysis(HttpServletRequest request,
             @PathVariable long id) {
@@ -75,9 +83,19 @@ public class MainController {
 
     @GetMapping("/get-integrations")
     public Page<IntegrationsDTO> getIntegrations(
+        HttpServletRequest request,
             @RequestParam(required = false) String search,
             @PageableDefault(size = 10) Pageable pageable) {
-        return mainService.getIntegrations(pageable, search);
+        Long userId = (long) request.getAttribute("userId");
+        return mainService.getIntegrations(pageable, search, userId);
+    }
+
+    @GetMapping("/get-credentials-for-integration")
+    public Object getCredentialForIntegration(
+        HttpServletRequest request,
+            @RequestParam(required = false) String slug) {
+        Long userId = (long) request.getAttribute("userId");
+        return mainService.getCredentialsForIntegration(slug,userId);
     }
 
     @PostMapping("/save-workflow-request")

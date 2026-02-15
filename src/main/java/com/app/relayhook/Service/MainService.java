@@ -5,10 +5,12 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
@@ -227,12 +229,9 @@ public class MainService {
         }
         Object providersMetaData = relayhookAbs.getProvidersMetaData(providerList);
         JsonNode json = objectMapper.valueToTree(providersMetaData);
-        NodeErrorLogger.logError(json + "is json 219");
-        NodeErrorLogger.logError(json.isArray() + "is array");
         if (json.isArray()) {
             for (JsonNode node : json) {
                 String provider = node.path("provider").asText();
-                NodeErrorLogger.logError(provider + "is provider");
                 if (provider == null) {
                     continue;
                 }
@@ -312,6 +311,28 @@ public class MainService {
                 req.getScheduledTimeToContact()));
     }
 
+     public Page<WorkflowResponseDTO> getOfficialWorkflows(HttpServletRequest request, String search, Pageable pageable) {
+        Long userId = 1L;
+        Page<WorkflowResponseDTO> workflowPage;
+        Page<Workflow> workflow;
+        if (search == null || search.isBlank()) {
+            workflow = workflowRepository.findByUserId(userId, pageable);
+        } else {
+            workflow = workflowRepository.findByUserIdAndNameContainingIgnoreCase(userId, search, pageable);
+        }
+        workflowPage = workflow.map(wf -> new WorkflowResponseDTO(
+                wf.getId(),
+                wf.getName(),
+                wf.getDescription(),
+                Stream.concat(wf.getTrigger().stream(), Stream.of("Webhook")).toList(),
+                wf.getCanExecuteParallel(),
+                wf.getIsActive(),
+                List.of("Development"),
+                wf.getWebhookUrl(),
+                wf.getUpdatedAt().toLocalDate()));
+        return workflowPage;
+    }
+
     public Page<WorkflowResponseDTO> getUserWorkflows(HttpServletRequest request, String search, Pageable pageable) {
         Long userId = (Long) request.getAttribute("userId");
         Page<WorkflowResponseDTO> workflowPage;
@@ -334,7 +355,7 @@ public class MainService {
         return workflowPage;
     }
 
-    public Page<IntegrationsDTO> getIntegrations(Pageable pageable, String search) {
+    public Page<IntegrationsDTO> getIntegrations(Pageable pageable, String search, Long userId) {
         Page<SystemIntegrations> systemIntegrations;
         if (search == null || search.isBlank()) {
             systemIntegrations = systemIntegrationsRepository.findAll(pageable);
@@ -343,6 +364,9 @@ public class MainService {
                     .findByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
                             search, search, pageable);
         }
+        List<String> userSlugs = userIntegrationsCredentialsRepository
+                .findSlugsByUserId(userId);
+        Set<String> userSlugSet = new HashSet<>(userSlugs);
         return systemIntegrations.map(integration -> new IntegrationsDTO(
                 integration.getId(),
                 integration.getName(),
@@ -351,7 +375,15 @@ public class MainService {
                 integration.getImage(),
                 integration.getCategory(),
                 integration.getAuthPayload(),
-                integration.getProvider()));
+                integration.getProvider(),
+                userSlugSet.contains(integration.getProvider())));
+    }
+
+    public Object getCredentialsForIntegration(String slug, Long userId) {
+        UserIntegrationsCredentials credentials = userIntegrationsCredentialsRepository
+                .findBySlugAndUser_Id(slug, userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Credentials not exist"));
+        return credentials;
     }
 
     public Page<ScheduleChanges> getScheduledChanges(Pageable pageable, String search, Long userId,
@@ -431,8 +463,8 @@ public class MainService {
         user.setPassword(passwordEncoder.encode(newPassword));
         usersRepository.save(user);
         Map<String, String> response = new HashMap<>();
-        String[] emails = new String[] {user.getEmail()}; 
-        mailAbs.sendTemplateMail(emails,"Reset Password", "reset-password", Map.of("newPassword", newPassword));
+        String[] emails = new String[] { user.getEmail() };
+        mailAbs.sendTemplateMail(emails, "Reset Password", "reset-password", Map.of("newPassword", newPassword));
         response.put("message", "New password generated successfully!");
         return response;
     }
