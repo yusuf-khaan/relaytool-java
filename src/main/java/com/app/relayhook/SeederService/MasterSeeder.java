@@ -35,7 +35,7 @@ public class MasterSeeder implements CommandLineRunner {
 
     private void seedSystemIntegrations() {
         System.out.println(">>> RUNNING SystemIntegrations SEEDER <<<");
-
+        systemIntegrationsRepository.deleteAll();
         List<SystemIntegrations> integrations = new ArrayList<>();
 
         integrations.add(new SystemIntegrations(
@@ -77,6 +77,24 @@ public class MasterSeeder implements CommandLineRunner {
         //         "",
         //         null,
         //         null));
+
+          integrations.add(new SystemIntegrations(
+                null,
+                "apollo",
+                true,
+                "https://imgs.search.brave.com/ijFwPXovBfcDh7SQhzMPhRl2Z09-6Bq-4ULM1hl4PW4/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9saDMu/Z29vZ2xldXNlcmNv/bnRlbnQuY29tLzY4/THBEWVg2VmFUQktm/dFFkZEJVRXdlN0dp/cmI2US00bWwxOFg1/NHN6bUg4ejZhVzVt/Y3FFLUMxLUw0N2pT/R1U3aWtZSmw0OG1y/MElWZkt5bVR0RU1k/OEI9czEyOC1yai1z/YzB4MDBmZmZmZmY",
+                Arrays.asList("leads"),
+                Map.of(
+                        "api_key", ""
+                ),
+                "Apollo CRM integration for lead management and customer insights.",
+                "api key",
+                "v1",
+                "https://api.apollo.io/v1",
+                "apollo",
+                "",
+                null,
+                null));
 
         integrations.add(new SystemIntegrations(
                 null,
