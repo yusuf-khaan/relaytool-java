@@ -11,6 +11,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import com.app.relayhook.Enums.NodeStatus;
 import com.app.relayhook.Models.WorkflowNodes.SchemaData;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.vladmihalcea.hibernate.type.json.JsonType;
 
 import jakarta.annotation.Nullable;
@@ -60,11 +61,11 @@ public class WorkflowNodeExecution {
 
     @Type(JsonType.class)
     @Column(columnDefinition = "jsonb")
-    private Map<String,Object> inputData;
+    private JsonNode inputData;
 
     @Type(JsonType.class)
     @Column(columnDefinition = "jsonb")
-    private Map<String,Object> outputData;
+    private JsonNode outputData;
 
     @Type(JsonType.class)
     @Column(columnDefinition = "jsonb")

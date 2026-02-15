@@ -56,9 +56,7 @@ public class RabbitMqListener {
         // NodeErrorLogger.logError("workflowId" + workflowId);
         NodeErrorLogger.logError("nodeComesFrom" + nodeComesFrom);
 
-        Map<String, Object> requestData = objectMapper.convertValue(workflowNodesDetail.get("inputData"),
-                new TypeReference<Map<String, Object>>() {
-                });
+        JsonNode requestData = objectMapper.valueToTree(workflowNodesDetail.get("inputData"));
         WorkflowExecution workflowExecution = workflowExecutionRepository.findById(workflowExecutionId).orElseThrow();
         WorkflowNodes workflowNode = workflowNodeRepository
                 .findByNodeIdAndWorkflowId(workflowNodeId, workflowId)
@@ -78,7 +76,7 @@ public class RabbitMqListener {
         WorkflowNodeExecution workflowNodeExecution = createExecutionWorkflowNode(workflowExecution, workflowNode,
                 requestData);
         workflowNodeExecution = markNodeRunning(workflowNodeExecution.getId());
-        Map<String, Object> outputData = new HashMap<>();
+        JsonNode outputData = null;
 
         Map<String, Object> object = objectMapper.convertValue(workflowNode.getNodeData().get("object"),
                 new TypeReference<Map<String, Object>>() {
@@ -98,7 +96,7 @@ public class RabbitMqListener {
                 outputData = requestData;
                 workflowExecution.setRelaytoken(workflowNodesDetail.getOrDefault("relaytoken", null).toString());
             }
-            Integer status = (Integer) outputData.getOrDefault("status", 200);
+            Integer status = outputData.path("status").asInt(200);
             if (status >= 400) {
                 NodeErrorLogger.logError("failed node");
                 markNodeFailed(
@@ -130,7 +128,7 @@ public class RabbitMqListener {
 
     @Transactional
     public WorkflowNodeExecution createExecutionWorkflowNode(WorkflowExecution workflowExecution,
-            WorkflowNodes workflowNode, Map<String, Object> inputData) {
+            WorkflowNodes workflowNode, JsonNode inputData) {
         WorkflowNodeExecution nodeExecution = new WorkflowNodeExecution();
 
         String provider = workflowNode.getProvider();
@@ -150,8 +148,8 @@ public class RabbitMqListener {
         nodeExecution.setCanExecuteParallel(workflowNode.getCanExecuteParallel());
         nodeExecution.setStatus(NodeStatus.PENDING);
         nodeExecution.setRetriesLeft(3);
-        nodeExecution.setInputData(inputData != null ? inputData : Map.of());
-        nodeExecution.setOutputData(Map.of());
+        nodeExecution.setInputData(inputData != null ? inputData : null);
+        nodeExecution.setOutputData(null);
         nodeExecution.setErrorLogs(new ArrayList<>());
         nodeExecution.setProvider(provider);
         workflowNodeExecutionRepository.saveAndFlush(nodeExecution);
@@ -171,7 +169,7 @@ public class RabbitMqListener {
 
     @Transactional
     protected WorkflowNodeExecution markNodeCompleted(WorkflowNodeExecution nodeExecution,
-            Map<String, Object> outputData, WorkflowNodes workflowNode) {
+            JsonNode outputData, WorkflowNodes workflowNode) {
         nodeExecution.setStatus(NodeStatus.COMPLETED);
         nodeExecution.setOutputData(outputData);
         return workflowNodeExecutionRepository.saveAndFlush(nodeExecution);
@@ -180,8 +178,8 @@ public class RabbitMqListener {
     @Transactional
     protected void markNodeFailed(
             WorkflowNodeExecution nodeExecution,
-            Map<String, Object> outputData,
-            Map<String, Object> requestData,
+            JsonNode outputData,
+            JsonNode requestData,
             List<SchemaData> schemaData,
             WorkflowNodes workflowNode,
             Long workflowExecutionId,
@@ -213,11 +211,10 @@ public class RabbitMqListener {
         rabbitTemplate.convertAndSend(RabbitMqConfig.RETRY_QUEUE, payload);
     }
 
-    private Map<String, Object> executeNode(WorkflowNodes workflowNode, Map<String, Object> inputData,
+    private JsonNode executeNode(WorkflowNodes workflowNode, JsonNode inputData,
             List<SchemaData> schemaData, String action, String provider, String relaytoken) {
         JsonNode json = relayhookAbs.executeAutomationRequest(inputData, action, provider, schemaData, relaytoken);
-        return objectMapper.convertValue(json, new TypeReference<Map<String, Object>>() {
-        });
+        return json;
     }
 
     @Transactional
@@ -304,7 +301,7 @@ public class RabbitMqListener {
         Long workflowExecutionId = ((Number) payload.get("workflowExecutionId")).longValue();
         Long nodeExecutionId = ((Number) payload.get("nodeExecutionId")).longValue();
         String nodeComesFrom = payload.get("nodeComesFrom").toString();
-        Map<String, Object> requestData = (Map<String, Object>) payload.get("requestData");
+        JsonNode requestData = (JsonNode) payload.get("requestData");
         // Object schemaDataRaw = payload.get("schemaData");
         Long nodeId = ((Number) payload.get("nodeId")).longValue();
         // Convert payload back to proper objects
@@ -339,9 +336,9 @@ public class RabbitMqListener {
             execution.setRetriesLeft(execution.getRetriesLeft() - 1);
             workflowNodeExecutionRepository.saveAndFlush(execution);
             // Execute the node again
-            Map<String, Object> outputData = executeNode(workflowNode, requestData, schemaData, action, provider, execution.getWorkflowExecution().getRelaytoken());
+            JsonNode outputData = executeNode(workflowNode, requestData, schemaData, action, provider, execution.getWorkflowExecution().getRelaytoken());
             NodeErrorLogger.logError("response " + outputData);
-            Integer status = (Integer) outputData.getOrDefault("status", 200);
+            Integer status = outputData.path("status").asInt(200);
             if (status >= 400) {
                 // Node failed again → will retry or fail finally
                 markNodeFailed(execution, outputData, requestData, schemaData, workflowNode, workflowExecutionId,

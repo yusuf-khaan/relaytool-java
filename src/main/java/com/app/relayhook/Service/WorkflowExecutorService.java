@@ -24,6 +24,7 @@ import com.app.relayhook.Repository.WorkflowExecutionRepository;
 import com.app.relayhook.Repository.WorkflowNodeExecutionRepository;
 import com.app.relayhook.Repository.WorkflowNodeRepository;
 import com.app.relayhook.Repository.WorkflowRepository;
+import com.fasterxml.jackson.databind.JsonNode;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -40,7 +41,7 @@ public class WorkflowExecutorService {
     private final WorkflowNodeRepository workflowNodeRepository;
 
     @Transactional
-    public Workflow executeAndPersistWorkflow(Workflow workflow, Map<String, Object> requestData, String relaytoken) {
+    public Workflow executeAndPersistWorkflow(Workflow workflow, JsonNode requestData, String relaytoken) {
 
         WorkflowExecution workflowExecution = new WorkflowExecution();
         workflowExecution.setWorkflow(workflow);
@@ -64,7 +65,6 @@ public class WorkflowExecutorService {
                                 RabbitMqConfig.EXECUTE_EXCHANGE,
                                 RabbitMqConfig.EXECUTE_ROUTING_KEY,
                                 payload);
-                        log.info("Enqueued root node to RabbitMQ: {}", payload);
                     }
                 });
             }
