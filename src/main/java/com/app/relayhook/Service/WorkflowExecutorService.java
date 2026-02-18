@@ -41,7 +41,7 @@ public class WorkflowExecutorService {
     private final WorkflowNodeRepository workflowNodeRepository;
 
     @Transactional
-    public Workflow executeAndPersistWorkflow(Workflow workflow, JsonNode requestData, String relaytoken) {
+    public WorkflowExecution executeAndPersistWorkflow(Workflow workflow, JsonNode requestData, String relaytoken) {
 
         WorkflowExecution workflowExecution = new WorkflowExecution();
         workflowExecution.setWorkflow(workflow);
@@ -70,6 +70,6 @@ public class WorkflowExecutorService {
             }
         }
 
-        return workflow;
+        return workflowExecution;
     }
 }

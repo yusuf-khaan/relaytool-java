@@ -489,6 +489,7 @@ public class MainService {
         userMap.put("avatar", users.getAvatar());
         userMap.put("totalWorkflows", totalWorkflows);
         userMap.put("userId", users.getId());
+        userMap.put("relaytoken", users.getRelaytoken());
         return userMap;
     }
 
