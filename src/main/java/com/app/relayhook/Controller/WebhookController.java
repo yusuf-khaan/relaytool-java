@@ -81,10 +81,10 @@ public class WebhookController {
             @RequestParam("hub.verify_token") String verifyToken) {
                 System.out.println("Received verification request: mode=" + mode + ", challenge=" + challenge + ", verify_token=" + verifyToken);
 
-        if ("subscribe".equals(mode) && verifyToken.equals("YOUR_VERIFY_TOKEN")) {
+        // if ("subscribe".equals(mode) && verifyToken.equals("YOUR_VERIFY_TOKEN")) {
             return ResponseEntity.ok(challenge);
-        }
+        // }
 
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Verification failed");
+        // return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Verification failed");
     }
 }
