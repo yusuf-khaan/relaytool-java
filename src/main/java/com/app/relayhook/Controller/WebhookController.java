@@ -72,4 +72,14 @@ public class WebhookController {
                 .executeAndPersistWorkflow(workflow, payload, relayToken);
     }
 
+    @PostMapping("hook/facebook")
+    public ResponseEntity<Object> facebookWebhook(HttpServletRequest request) throws IOException {
+        String body = request.getReader()
+                .lines()
+                .collect(Collectors.joining(System.lineSeparator()));
+        JsonNode payload = objectMapper.readTree(body);
+        System.out.println("Received Facebook Webhook: " + payload.toString());
+        NodeErrorLogger.logError(payload);
+        return ResponseEntity.ok().build();
+    }
 }
