@@ -64,7 +64,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         // Exclude paths that should not trigger JWT authentication
         boolean skip = path.startsWith("/auth/") ||
-                path.startsWith("/actuator/health");
+                path.startsWith("/actuator/health") || path.startsWith("/v1/hook");
         log.info("shouldNotFilter = {}", skip);
         return skip;
     }
