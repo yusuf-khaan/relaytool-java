@@ -21,7 +21,9 @@ import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.app.relayhook.Logs.NodeErrorLogger;
+import com.app.relayhook.Models.Users;
 import com.app.relayhook.Models.Workflow;
+import com.app.relayhook.Repository.UsersRepository;
 import com.app.relayhook.Repository.WorkflowRepository;
 import com.app.relayhook.Service.WebhookService;
 import com.app.relayhook.Service.WorkflowExecutorService;
@@ -43,6 +45,7 @@ public class WebhookController {
     private final WorkflowExecutorService workflowExecutorService;
     private final WorkflowRepository workflowRepository;
     private final ObjectMapper objectMapper;
+    private final UsersRepository usersRepository;
 
     @PostMapping("hook/{workflowId}")
     public Object createExecutionOfWorkflow(
@@ -100,26 +103,24 @@ public class WebhookController {
 
     @PostMapping("/hook/facebook")
     public ResponseEntity<?> facebookWebhookEvents(HttpServletRequest request) {
-        // String mode = request.getParameter("hub.mode");
-        // String challenge = request.getParameter("hub.challenge");
-        // String verifyToken = request.getParameter("hub.verify_token");
-        // System.out.println("Mode: " + mode);
-        // System.out.println("Challenge: " + challenge);
-        // System.out.println("Verify Token: " + verifyToken);
-        // if (challenge != null) {
-        //     return ResponseEntity.ok(challenge);
-        // }
+        JsonNode payload = null;
         try {
             String body = request.getReader()
                     .lines()
                     .collect(Collectors.joining(System.lineSeparator()));
             if (body != null && !body.isEmpty()) {
-                JsonNode payload = objectMapper.readTree(body);
+                payload = objectMapper.readTree(body);
                 System.out.println("Webhook Payload: " + payload);
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return ResponseEntity.ok(HttpStatus.OK);
+        Workflow workflow = workflowRepository.findById(1L)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "Workflow not found"));
+        Users user = usersRepository.findByEmail("user@example.com").orElse(null);
+        String relayToken = user.getRelaytoken();
+        return ResponseEntity.ok(workflowExecutorService
+                .executeAndPersistWorkflow(workflow, payload, relayToken));
     }
 }
