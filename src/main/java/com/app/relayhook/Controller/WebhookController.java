@@ -97,4 +97,29 @@ public class WebhookController {
         }
         return ResponseEntity.ok(challenge);
     }
+
+    @PostMapping("/hook/facebook")
+    public ResponseEntity<?> facebookWebhookEvents(HttpServletRequest request) {
+        // String mode = request.getParameter("hub.mode");
+        // String challenge = request.getParameter("hub.challenge");
+        // String verifyToken = request.getParameter("hub.verify_token");
+        // System.out.println("Mode: " + mode);
+        // System.out.println("Challenge: " + challenge);
+        // System.out.println("Verify Token: " + verifyToken);
+        // if (challenge != null) {
+        //     return ResponseEntity.ok(challenge);
+        // }
+        try {
+            String body = request.getReader()
+                    .lines()
+                    .collect(Collectors.joining(System.lineSeparator()));
+            if (body != null && !body.isEmpty()) {
+                JsonNode payload = objectMapper.readTree(body);
+                System.out.println("Webhook Payload: " + payload);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return ResponseEntity.ok(HttpStatus.OK);
+    }
 }
