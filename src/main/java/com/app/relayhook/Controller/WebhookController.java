@@ -73,7 +73,7 @@ public class WebhookController {
                 .executeAndPersistWorkflow(workflow, payload, relayToken);
     }
 
-    @GetMapping("/v1/hook/facebook")
+    @GetMapping("/hook/facebook")
     public ResponseEntity<?> facebookWebhook(HttpServletRequest request) {
         String mode = request.getParameter("hub.mode");
         String challenge = request.getParameter("hub.challenge");
@@ -95,6 +95,6 @@ public class WebhookController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(challenge);
     }
 }
