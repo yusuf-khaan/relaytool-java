@@ -73,13 +73,28 @@ public class WebhookController {
                 .executeAndPersistWorkflow(workflow, payload, relayToken);
     }
 
-    @GetMapping("hook/facebook")
-    public ResponseEntity<Object> facebookWebhook(HttpServletRequest request) throws IOException {
-        String body = request.getReader()
-                .lines()
-                .collect(Collectors.joining(System.lineSeparator()));
-        JsonNode payload = objectMapper.readTree(body);
-        System.out.println("Received Facebook Webhook: " + payload.toString());
+    @GetMapping("/v1/hook/facebook")
+    public ResponseEntity<?> facebookWebhook(HttpServletRequest request) {
+        String mode = request.getParameter("hub.mode");
+        String challenge = request.getParameter("hub.challenge");
+        String verifyToken = request.getParameter("hub.verify_token");
+        System.out.println("Mode: " + mode);
+        System.out.println("Challenge: " + challenge);
+        System.out.println("Verify Token: " + verifyToken);
+        if (challenge != null) {
+            return ResponseEntity.ok(challenge);
+        }
+        try {
+            String body = request.getReader()
+                    .lines()
+                    .collect(Collectors.joining(System.lineSeparator()));
+            if (body != null && !body.isEmpty()) {
+                JsonNode payload = objectMapper.readTree(body);
+                System.out.println("Webhook Payload: " + payload);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return ResponseEntity.ok().build();
     }
 }
