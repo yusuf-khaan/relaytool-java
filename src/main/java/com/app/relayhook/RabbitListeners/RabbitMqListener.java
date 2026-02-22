@@ -52,8 +52,8 @@ public class RabbitMqListener {
         Number workflowExecutionIdNum = (Number) workflowNodesDetail.get("workflowExecutionId");
         Long workflowExecutionId = workflowExecutionIdNum.longValue();
 
-        // NodeErrorLogger.logError("OriginalworkflowNodeId" + workFlowNodeId);
-        // NodeErrorLogger.logError("workflowId" + workflowId);
+        NodeErrorLogger.logError("OriginalworkflowNodeId" + workflowNodeId);
+        NodeErrorLogger.logError("workflowId" + workflowId);
         NodeErrorLogger.logError("nodeComesFrom" + nodeComesFrom);
 
         JsonNode requestData = objectMapper.valueToTree(workflowNodesDetail.get("inputData"));
@@ -63,39 +63,55 @@ public class RabbitMqListener {
                 .orElseThrow(() -> new RuntimeException(
                         "No node found for nodeId: " + workflowNodeId +
                                 " in workflowId: " + workflowExecution.getWorkflow().getId()));
-                                        NodeErrorLogger.logError(
+        NodeErrorLogger.logError(
                 "wokrllownode 755555 " + workflowNode.getSchemaData());
-        NodeErrorLogger.logError("workflowNode 699999999 "+workflowNode.getId());
+        NodeErrorLogger.logError("workflowNode 699999999 " + workflowNode.getId());
         NodeErrorLogger.logError("nodeComesFrom 75555 " + nodeComesFrom);
         NodeErrorLogger.logError(
                 "schemaData 75 " + workflowNode.getSchemaData().getOrDefault(nodeComesFrom, null));
         List<SchemaData> schemaData = workflowNode.getSchemaData().getOrDefault(nodeComesFrom,
                 null);
-        NodeErrorLogger.logError("69 " + String.valueOf(schemaData));
+        // NodeErrorLogger.logError("69 " + String.valueOf(schemaData));
 
         WorkflowNodeExecution workflowNodeExecution = createExecutionWorkflowNode(workflowExecution, workflowNode,
                 requestData);
+        // NodeErrorLogger.logError("workflowNodeExecution 77 is " + workflowNodeExecution.getId());
         workflowNodeExecution = markNodeRunning(workflowNodeExecution.getId());
+        // NodeErrorLogger.logError("2 is " + workflowNodeExecution.getId());
+
         JsonNode outputData = null;
+        // NodeErrorLogger.logError("3 is " + workflowNodeExecution.getId());
 
         Map<String, Object> object = objectMapper.convertValue(workflowNode.getNodeData().get("object"),
                 new TypeReference<Map<String, Object>>() {
                 });
+        // NodeErrorLogger.logError("4 is " + workflowNodeExecution.getId());
+
         String action = object.get("action").toString();
         String provider = object.get("provider").toString();
+        // NodeErrorLogger.logError("5 is " + workflowNodeExecution.getId());
 
         try {
             if (workflowNode.getNodeData().getOrDefault("isInitial", false) == Boolean.FALSE) {
-                NodeErrorLogger.logError("schemaData 86 " + schemaData);
-                NodeErrorLogger.logError("requestData 87" + requestData);
-                NodeErrorLogger.logError("provider 87" + object.get("provider").toString());
-                outputData = executeNode(workflowNode, requestData, schemaData, action, provider, workflowExecution.getRelaytoken());
-                NodeErrorLogger.logError("outputData 79 is " + outputData);
+                // NodeErrorLogger.logError("schemaData 86 " + schemaData);
+                // NodeErrorLogger.logError("requestData 87" + requestData);
+                // NodeErrorLogger.logError("provider 87" + object.get("provider").toString());
+                outputData = executeNode(workflowNode, requestData, schemaData, action, provider,
+                        workflowExecution.getRelaytoken());
+                // NodeErrorLogger.logError("outputData 79 is " + outputData);
             } else if (workflowNode.getNodeData().getOrDefault("isInitial", false) == Boolean.TRUE) { // skip the start
                                                                                                       // node
+                // NodeErrorLogger.logError("initial node, skipping execution and setting output same as input");
                 outputData = requestData;
-                workflowExecution.setRelaytoken(workflowNodesDetail.getOrDefault("relaytoken", null).toString());
+                // NodeErrorLogger.logError("outputData is " + outputData);
+                // NodeErrorLogger.logError("workflowExecution.getRelaytoken() is {}: " + workflowNodesDetail);
+                workflowExecution.setRelaytoken(
+                        Optional.ofNullable(workflowNodesDetail.get("relaytoken"))
+                                .map(Object::toString)
+                                .orElse(""));
             }
+            // NodeErrorLogger.logError("6 is {}:" + outputData);
+
             Integer status = outputData.path("status").asInt(200);
             if (status >= 400) {
                 NodeErrorLogger.logError("failed node");
@@ -121,8 +137,9 @@ public class RabbitMqListener {
         }
     }
 
-    public String getWorkflowExecutionToken(String workflowExecutionId){
-        WorkflowExecution workflowExecution = workflowExecutionRepository.findById(Long.valueOf(workflowExecutionId)).orElseThrow();
+    public String getWorkflowExecutionToken(String workflowExecutionId) {
+        WorkflowExecution workflowExecution = workflowExecutionRepository.findById(Long.valueOf(workflowExecutionId))
+                .orElseThrow();
         return workflowExecution.getRelaytoken();
     }
 
@@ -336,7 +353,8 @@ public class RabbitMqListener {
             execution.setRetriesLeft(execution.getRetriesLeft() - 1);
             workflowNodeExecutionRepository.saveAndFlush(execution);
             // Execute the node again
-            JsonNode outputData = executeNode(workflowNode, requestData, schemaData, action, provider, execution.getWorkflowExecution().getRelaytoken());
+            JsonNode outputData = executeNode(workflowNode, requestData, schemaData, action, provider,
+                    execution.getWorkflowExecution().getRelaytoken());
             NodeErrorLogger.logError("response " + outputData);
             Integer status = outputData.path("status").asInt(200);
             if (status >= 400) {

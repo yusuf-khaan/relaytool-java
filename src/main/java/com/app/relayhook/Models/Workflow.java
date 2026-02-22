@@ -45,6 +45,8 @@ public class Workflow {
     private String description;
     private String avatar;
 
+    private Boolean runWorkflowWithoutRelaytoken = true;
+
     @Type(JsonType.class)
     @Column(columnDefinition = "jsonb")
     private List<String> tags;

@@ -50,7 +50,7 @@ public class WebhookController {
     @PostMapping("hook/{workflowId}")
     public Object createExecutionOfWorkflow(
             HttpServletRequest request,
-            @RequestHeader(value = "RelayToken", required = false) String relayToken,
+            @RequestHeader(value = "RelayToken", required = false) String relaytoken,
             @PathVariable Long workflowId) throws IOException {
         Workflow workflow = workflowRepository.findById(workflowId)
                 .orElseThrow(() -> new ResponseStatusException(
@@ -73,8 +73,19 @@ public class WebhookController {
             }
         }
         log.info("Payload: {}", payload);
+        Boolean runWorkflow = workflow.getRunWorkflowWithoutRelaytoken();
+        if (!Boolean.TRUE.equals(runWorkflow)) {
+            if (relaytoken == null || relaytoken.isEmpty()) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "RelayToken is required to trigger this workflow");
+            }
+        } else {
+            if (relaytoken == null || relaytoken.isEmpty()) {
+                relaytoken = workflow.getUser().getRelaytoken();
+            }
+        }
         return workflowExecutorService
-                .executeAndPersistWorkflow(workflow, payload, relayToken);
+                .executeAndPersistWorkflow(workflow, payload, relaytoken);
     }
 
     @GetMapping("/hook/facebook")
