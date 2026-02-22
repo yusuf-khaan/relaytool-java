@@ -64,7 +64,7 @@ public class MainController {
     public Page<WorkflowResponseDTO> getOfficialWorkflows(HttpServletRequest request,
             @RequestParam(required = false) String search,
             @PageableDefault(size = 10) Pageable pageable) {
-        return mainService.getOfficialWorkflows(request, search, pageable);
+        return mainService.getOfficialWorkflows(search, pageable);
     }
 
     @GetMapping("/get-workflow-analysis/{id}")
