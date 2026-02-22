@@ -72,6 +72,7 @@ public class WebhookController {
                 payload = objectMapper.readTree(body);
             }
         }
+        log.info("Payload: {}", payload);
         return workflowExecutorService
                 .executeAndPersistWorkflow(workflow, payload, relayToken);
     }
