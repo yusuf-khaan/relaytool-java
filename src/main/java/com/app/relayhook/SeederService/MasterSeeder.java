@@ -152,6 +152,23 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "gemini",
+                                true,
+                                "https://imgs.search.brave.com/5CRi-dMHVaMGbVu8O10O2u_y-uwmc2hL8lbkkrU4bNc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzIyLzg4/LzY0LzIyODg2NDc4/NjdlM2QyYjIyN2M0/OTc4NDBhN2Y5MTlk/LmpwZw",
+                                Arrays.asList(""),
+                                Map.of(
+                                                "api_key", ""),
+                                "Gemini AI Integration",
+                                "tokens",
+                                "v1",
+                                "https://gemini.com/",
+                                "gemini",
+                                null,
+                                null,
+                                null));
+
                 // integrations.add(new SystemIntegrations(
                 // null,
                 // "instagram",
