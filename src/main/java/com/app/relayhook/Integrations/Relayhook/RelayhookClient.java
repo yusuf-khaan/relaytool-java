@@ -17,6 +17,8 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import com.app.relayhook.Logs.NodeErrorLogger;
+import com.app.relayhook.Models.Workflow;
+import com.app.relayhook.Models.WorkflowNodeExecution;
 import com.app.relayhook.Models.WorkflowNodes.SchemaData;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -100,12 +102,15 @@ public class RelayhookClient implements RelayhookAbs {
         return sendRequest("POST", "/api/integration/get-provider-metadata", Map.of("provider", providersList), false);
     }
 
-    public JsonNode executeAutomationRequest(JsonNode request, String action, String provider, List<SchemaData> schemaData, String relaytoken) {
+    public JsonNode executeAutomationRequest(JsonNode request, String action, String provider, List<SchemaData> schemaData, String relaytoken, WorkflowNodeExecution workflowNodeExecution) {
         String url = buildUrlForExecutions(provider, action);
         Map<String,Object> requestBuild = new HashMap<>();
         requestBuild.put("data", request);
         requestBuild.put("schemaData", schemaData);
         requestBuild.put("userId", relaytoken);
+        requestBuild.put("workflowNodeExecutionId", workflowNodeExecution.getId());
+        requestBuild.put("workflowExecutionId", workflowNodeExecution.getWorkflowExecution().getId());
+        requestBuild.put("workflowId", workflowNodeExecution.getWorkflowExecution().getWorkflow().getId());
         return sendRequest("POST", url, requestBuild, false);
     }
 

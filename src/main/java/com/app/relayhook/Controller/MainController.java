@@ -60,6 +60,12 @@ public class MainController {
         return mainService.getUserWorkflows(request, search, pageable);
     }
 
+    @GetMapping("/get-workflow-secret/{id}")
+    public Map<String, Object> getWorkflowSecret(HttpServletRequest request,
+            @PathVariable Long id) {
+        return Map.of("secret", mainService.getWorkflowSecret(id));
+    }
+
     @GetMapping("/get-official-workflows")
     public Page<WorkflowResponseDTO> getOfficialWorkflows(HttpServletRequest request,
             @RequestParam(required = false) String search,

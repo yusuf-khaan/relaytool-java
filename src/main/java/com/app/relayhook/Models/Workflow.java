@@ -45,6 +45,8 @@ public class Workflow {
     private String description;
     private String avatar;
 
+    private String workflowSecretId = java.util.UUID.randomUUID().toString();
+
     private Boolean runWorkflowWithoutRelaytoken = true;
 
     @Type(JsonType.class)

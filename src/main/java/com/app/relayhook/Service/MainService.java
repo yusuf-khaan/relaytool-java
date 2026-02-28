@@ -357,6 +357,12 @@ public class MainService {
         return workflowPage;
     }
 
+    public String getWorkflowSecret(Long workflowId) {
+        Workflow workflow = workflowRepository.findById(workflowId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Workflow not found"));
+        return workflow.getWorkflowSecretId();
+    }
+
     public Page<IntegrationsDTO> getIntegrations(Pageable pageable, String search, Long userId) {
         Page<SystemIntegrations> systemIntegrations;
         if (search == null || search.isBlank()) {

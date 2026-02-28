@@ -22,4 +22,6 @@ public interface WorkflowRepository extends JpaRepository<Workflow, Long>{
     Optional<Workflow> findByIdAndUserId(long workflowId, long userId);
 
     Workflow findByIdAndUser_Id(long workflowId, Long userId);
+
+    Optional<Workflow> findByWorkflowSecretId(String workflowSecretId);
 }

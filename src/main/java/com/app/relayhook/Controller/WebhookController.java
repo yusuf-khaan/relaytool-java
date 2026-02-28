@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -25,6 +26,7 @@ import com.app.relayhook.Models.Users;
 import com.app.relayhook.Models.Workflow;
 import com.app.relayhook.Repository.UsersRepository;
 import com.app.relayhook.Repository.WorkflowRepository;
+import com.app.relayhook.SecurityConfig.Cookies;
 import com.app.relayhook.Service.WebhookService;
 import com.app.relayhook.Service.WorkflowExecutorService;
 import com.app.relayhook.Utils.Utils;
@@ -46,15 +48,41 @@ public class WebhookController {
     private final WorkflowRepository workflowRepository;
     private final ObjectMapper objectMapper;
     private final UsersRepository usersRepository;
+    private final Cookies cookies;
 
-    @PostMapping("hook/{workflowId}")
+    @PostMapping({ "hook/{workflowSecretId}" })
     public Object createExecutionOfWorkflow(
             HttpServletRequest request,
             @RequestHeader(value = "RelayToken", required = false) String relaytoken,
-            @PathVariable Long workflowId) throws IOException {
-        Workflow workflow = workflowRepository.findById(workflowId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST, "Workflow not found"));
+            @PathVariable(required = false) String workflowSecretId) throws IOException {
+        Workflow workflow;
+
+        String jwt = cookies.getJwtFromCookie(request);
+        if (jwt != null && !jwt.isBlank()) {
+            Long userId;
+            try {
+                userId = cookies.getUserIdFromCookie(request);
+            } catch (RuntimeException ex) {
+                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid User");
+            }
+
+            if (workflowSecretId == null || workflowSecretId.isBlank()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "workflowSecretId is required for UI requests");
+            }
+
+            workflow = workflowRepository.findById(Long.parseLong(workflowSecretId))
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST, "Workflow not found"));
+        } else {
+            if (workflowSecretId == null || workflowSecretId.isBlank()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "workflowSecretId is required");
+            }
+
+            workflow = workflowRepository.findByWorkflowSecretId(workflowSecretId)
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST, "Workflow not found"));
+        }
+
         String contentType = request.getContentType();
         JsonNode payload = null;
         if (contentType != null && contentType.contains("multipart/form-data")) {

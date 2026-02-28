@@ -262,24 +262,49 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                // integrations.add(new SystemIntegrations(
-                // null,
-                // "sheets",
-                // true,
-                // "https://upload.wikimedia.org/wikipedia/commons/3/3f/Google_Sheets_logo.svg",
-                // Arrays.asList("google", "spreadsheet"),
-                // Map.of(
-                // "scopes", "https://www.googleapis.com/auth/spreadsheets",
-                // "client_id", "",
-                // "client_secret", ""),
-                // "Google Sheets API for reading and writing spreadsheets.",
-                // "OAuth2",
-                // "v4",
-                // "https://sheets.googleapis.com/v4",
-                // "sheets",
-                // "https://yourdomain.com/api/integrations/sheets/callback",
-                // null,
-                // null));
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "sheets",
+                                true,
+                                "https://imgs.search.brave.com/DQIIyRSU51I4fKitddvbpMM9bmXvIMb3W6wZIPMcsHQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9ja3Rl/Y2hjaGVjay5jb20v/d3AtY29udGVudC91/cGxvYWRzLzIwMjAv/MDgvZ29vZ2xlLXNo/ZWV0cy1sb2dvLVNW/Ry5zdmc",
+                                Arrays.asList("google", "spreadsheet"),
+                                Map.of(
+                                                "scope",
+                                                "https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/gmail.readonly",
+                                                "token_type", "",
+                                                "expiry_date", "",
+                                                "access_type", "",
+                                                "refresh_token", ""),
+                                "Google Sheets API for reading and writing spreadsheets.",
+                                "OAuth2",
+                                "v4",
+                                "https://sheets.googleapis.com/v4",
+                                "sheets",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "drive",
+                                true,
+                                "https://imgs.search.brave.com/_Vsv4okVr-kHuKCV6q1q1XBWWg1l48A1JseJpzfDXvc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pMC53/cC5jb20vaTAud3Au/Y29tL2RyaWJiYmxl/LnMzLmFtYXpvbmF3/cy5jb20vdXNlcnMv/MTIyMzUwL3NjcmVl/bnNob3RzLzk1ODQy/Ni9nb29nbGVkcml2/ZV8xeC5wbmc",
+                                Arrays.asList("google", "drive"),
+                                Map.of(
+                                                "scope",
+                                                "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly",
+                                                "token_type", "",
+                                                "expiry_date", "",
+                                                "access_type", "",
+                                                "refresh_token", ""),
+                                "Google Drive API for reading and writing.",
+                                "OAuth2",
+                                "v4",
+                                "https://drive.googleapis.com/v3",
+                                "drive",
+                                "",
+                                null,
+                                null));
 
                 integrations.add(new SystemIntegrations(
                                 null,
