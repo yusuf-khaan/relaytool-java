@@ -249,47 +249,77 @@ public class RabbitMqListener {
         // dependent node are next nodes
         // For each dependent node, check if *all* its inputs are completed
         for (WorkflowNodes WorkflowNode : dependentNodes) {
-            boolean allInputsDone = true;
-            if (WorkflowNode.getInputNodes() != null && !WorkflowNode.getInputNodes().isEmpty()) {
-                for (Integer inputNodeId : WorkflowNode.getInputNodes()) {
-                    WorkflowNodes inputNode = workflowNodeRepository
-                            .findByNodeIdAndWorkflowId(inputNodeId, workflowId)
-                            .orElse(null);
-
-                    // its only a safety back if there is a input node that does not exist
-                    if (inputNode == null) {
-                        allInputsDone = false;
-                        break;
-                    }
-                    // Fetch execution record for that input node
-                    WorkflowNodeExecution exec = workflowNodeExecutionRepository
-                            .findTopByWorkflowNodeIdAndWorkflowExecutionIdOrderByIdDesc(
-                                    inputNode.getId(),
-                                    completedExecution.getWorkflowExecution().getId());
-
-                    if (exec == null || exec.getStatus() != NodeStatus.COMPLETED) {
-                        allInputsDone = false;
-                        break;
-                    }
-                }
+            Boolean checkIfObjectEmpty = checkIfNodeDataObjectIsEmpty(WorkflowNode);
+            if (checkIfObjectEmpty) {
+                continue;
             }
 
-            // first input node should always has its execution xomplete at start only
-            if (allInputsDone) {
-                Boolean checkIfObjectEmpty = checkIfNodeDataObjectIsEmpty(WorkflowNode);
-                if (checkIfObjectEmpty) {
+            boolean hasMergeSchema = WorkflowNode.getSchemaData() != null
+                    && WorkflowNode.getSchemaData().containsKey("merge");
+
+            if (hasMergeSchema) {
+                boolean allInputsDone = true;
+                Map<String, Object> mergedInputData = new HashMap<>();
+
+                if (WorkflowNode.getInputNodes() != null && !WorkflowNode.getInputNodes().isEmpty()) {
+                    for (Integer inputNodeId : WorkflowNode.getInputNodes()) {
+                        WorkflowNodes inputNode = workflowNodeRepository
+                                .findByNodeIdAndWorkflowId(inputNodeId, workflowId)
+                                .orElse(null);
+
+                        // Safety fallback for missing input node
+                        if (inputNode == null) {
+                            allInputsDone = false;
+                            break;
+                        }
+
+                        WorkflowNodeExecution exec = workflowNodeExecutionRepository
+                                .findTopByWorkflowNodeIdAndWorkflowExecutionIdOrderByIdDesc(
+                                        inputNode.getId(),
+                                        completedExecution.getWorkflowExecution().getId());
+
+                        if (exec == null || exec.getStatus() != NodeStatus.COMPLETED) {
+                            allInputsDone = false;
+                            break;
+                        }
+
+                        JsonNode outputData = exec.getOutputData();
+                        if (outputData != null && outputData.isObject()) {
+                            Map<String, Object> flattened = objectMapper.convertValue(
+                                    outputData,
+                                    new TypeReference<Map<String, Object>>() {
+                                    });
+                            mergedInputData.putAll(flattened);
+                        } else {
+                            // Keep non-object outputs addressable by source node id.
+                            mergedInputData.put(String.valueOf(inputNodeId), outputData);
+                        }
+                    }
+                }
+
+                if (!allInputsDone) {
                     continue;
                 }
+
+                Map<String, Object> payload = new HashMap<>();
+                payload.put("OriginalworkflowNodeId", WorkflowNode.getNodeId());
+                payload.put("workflowExecutionId", completedExecution.getWorkflowExecution().getId());
+                payload.put("inputData", mergedInputData);
+                payload.put("workflowId", workflowId);
+                payload.put("nodeComesFrom", "merge");
+                NodeErrorLogger.logError("payload merge " + payload);
+                NodeErrorLogger.logError("completed node merge " + completedNode.getId());
+                rabbitTemplate.convertAndSend(RabbitMqConfig.EXECUTE_QUEUE, payload);
+            } else {
                 Map<String, Object> payload = new HashMap<>();
                 payload.put("OriginalworkflowNodeId", WorkflowNode.getNodeId());
                 payload.put("workflowExecutionId", completedExecution.getWorkflowExecution().getId());
                 payload.put("inputData", completedExecution.getOutputData());
                 payload.put("workflowId", workflowId);
                 payload.put("nodeComesFrom", String.valueOf(completedNode.getNodeId()));
-                NodeErrorLogger.logError("payload 26888 " + payload);
-                NodeErrorLogger.logError("completed nodee 26999 " + completedNode.getId());
+                NodeErrorLogger.logError("payload edge " + payload);
+                NodeErrorLogger.logError("completed node edge " + completedNode.getId());
                 rabbitTemplate.convertAndSend(RabbitMqConfig.EXECUTE_QUEUE, payload);
-            } else {
             }
         }
     }
