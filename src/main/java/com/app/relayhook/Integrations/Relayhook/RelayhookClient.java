@@ -114,6 +114,18 @@ public class RelayhookClient implements RelayhookAbs {
         return sendRequest("POST", url, requestBuild, false);
     }
 
+    public JsonNode executeAutomationRequest(JsonNode request, String action, String provider, List<SchemaData> schemaData, String relaytoken) {
+        String url = buildUrlForExecutions(provider, action);
+        Map<String,Object> requestBuild = new HashMap<>();
+        requestBuild.put("data", request);
+        requestBuild.put("schemaData", schemaData);
+        requestBuild.put("userId", relaytoken);
+        requestBuild.put("workflowNodeExecutionId",null);
+        requestBuild.put("workflowExecutionId",null);
+        requestBuild.put("workflowId", null);
+        return sendRequest("POST", url, requestBuild, false);
+    }
+
     private String buildUrlForExecutions(String provider, String action){
         String automationPrefix = "/api/integration/action";
         String automationUrl = automationPrefix+"/"+provider+"/"+action;

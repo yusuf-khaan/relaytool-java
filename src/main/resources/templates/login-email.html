@@ -4,14 +4,45 @@
     <meta charset="UTF-8">
     <title>Login Alert</title>
 </head>
-<body style="font-family: Arial, sans-serif; background-color: #f7f7f7; padding: 20px;">
-    <div style="max-width: 600px; margin: auto; background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
-        <h2 style="color: #4f46e5;">New Login Alert</h2>
-        <p>Hi <strong th:text="${name}">User</strong>,</p>
-        <p>We noticed a login to your account on <strong th:text="${loginDate}">date</strong>.</p>
-        <p>If this was you, you can safely ignore this email. If not, please reset your password immediately.</p>
-        <a href="#" style="display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 5px;">Reset Password</a>
-        <p style="margin-top: 20px; color: #888;">Team SurgeIT</p>
+
+<body style="margin:0; padding:0; background:#f7f8fa; font-family: Arial, Helvetica, sans-serif;">
+
+<div style="max-width:520px; margin:60px auto; background:#ffffff; padding:40px;
+            border-radius:10px; border:1px solid #eee;">
+
+    <h2 style="margin:0 0 25px 0; font-weight:600; color:#1f2937;">
+        Login Alert
+    </h2>
+
+    <p style="color:#374151; font-size:15px; line-height:1.6;">
+        Hi <strong th:text="${name}">User</strong>,<br><br>
+
+        A new login was detected on your RelayHook account on
+        <strong th:text="${loginDate}">date</strong>.<br><br>
+
+        If this was not you, please secure your account immediately.
+    </p>
+
+    <div style="margin:35px 0;">
+        <a href="#"
+           style="display:inline-block;
+                  padding:12px 26px;
+                  background:#4f46e5;
+                  color:white;
+                  text-decoration:none;
+                  border-radius:6px;
+                  font-size:14px;">
+            Reset Password
+        </a>
     </div>
+
+    <hr style="border:none; border-top:1px solid #eee;">
+
+    <p style="margin-top:20px; font-size:12px; color:#9ca3af;">
+        RelayHook • relayhook.in
+    </p>
+
+</div>
+
 </body>
 </html>

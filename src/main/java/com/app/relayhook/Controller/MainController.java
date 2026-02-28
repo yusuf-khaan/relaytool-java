@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.graphql.GraphQlProperties.Http;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.access.method.P;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.app.relayhook.DTO.IntegrationsDTO;
 import com.app.relayhook.DTO.WorkflowDTO;
+import com.app.relayhook.DTO.WorkflowDataWriteDTO;
 import com.app.relayhook.DTO.WorkflowRequestsDTO;
 import com.app.relayhook.DTO.WorkflowResponseDTO;
 import com.app.relayhook.Models.ScheduleChanges;
@@ -22,6 +24,7 @@ import com.app.relayhook.Models.UserIntegrationsCredentials;
 import com.app.relayhook.Models.Workflow;
 import com.app.relayhook.Models.WorkflowExecution;
 import com.app.relayhook.Service.MainService;
+import com.fasterxml.jackson.databind.JsonNode;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -109,6 +112,21 @@ public class MainController {
             @RequestBody WorkflowRequestsDTO workflowRequestsDTO) {
         Long userId = (Long) request.getAttribute("userId");
         return mainService.saveWorkflowRequest(workflowRequestsDTO, userId);
+    }
+
+    @PostMapping("edit-workflow-details/{id}")
+    public Object editWorkflowDetails(HttpServletRequest request,
+            @PathVariable Long id,
+            WorkflowDataWriteDTO map) {
+        Long userId = (Long) request.getAttribute("userId");
+        return mainService.editWorkflowDetails(map, id, userId);
+    }
+
+    @PostMapping("/test-integration-node")
+    public Object TestIntegrationNode(HttpServletRequest request,
+            @RequestBody JsonNode object) {
+        Long userId = (Long) request.getAttribute("userId");
+        return mainService.TestIntegrationNode(object, userId);
     }
 
     @GetMapping("/get-workflow-requests")

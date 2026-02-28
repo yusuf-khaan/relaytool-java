@@ -53,4 +53,20 @@ public class MailClient implements MailAbs {
         }
     }
 
+    @Override
+    public Map<String, String> sendPlainTextMail(String to, String subject, String body) {
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, false, "UTF-8");
+            helper.setTo(to);
+            helper.setSubject(subject);
+            helper.setFrom(env.getProperty("spring.mail.frommail"));
+            helper.setText(body, false);
+            mailSender.send(message);
+            return Map.of("status", "success", "code", "200");
+        } catch (Exception e) {
+            return Map.of("status", e.getMessage(), "code", "400");
+        }
+    }
+
 }

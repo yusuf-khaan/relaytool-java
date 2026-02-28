@@ -308,6 +308,556 @@ public class MasterSeeder implements CommandLineRunner {
 
                 integrations.add(new SystemIntegrations(
                                 null,
+                                "anthropic",
+                                true,
+                                "https://cdn.simpleicons.org/anthropic",
+                                Arrays.asList("ai", "llm", "anthropic"),
+                                Map.of(
+                                                "api_key", "",
+                                                "model", ""),
+                                "Anthropic Messages API integration for text generation.",
+                                "ApiKey",
+                                "v1",
+                                "https://api.anthropic.com/v1",
+                                "anthropic",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "sendgrid",
+                                true,
+                                "https://cdn.simpleicons.org/sendgrid",
+                                Arrays.asList("email", "sendgrid"),
+                                Map.of(
+                                                "api_key", "",
+                                                "from_email", ""),
+                                "SendGrid integration for transactional email sending.",
+                                "ApiKey",
+                                "v3",
+                                "https://api.sendgrid.com/v3",
+                                "sendgrid",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "mailgun",
+                                true,
+                                "https://cdn.simpleicons.org/mailgun",
+                                Arrays.asList("email", "mailgun"),
+                                Map.of(
+                                                "api_key", "",
+                                                "domain", "",
+                                                "base_url", "https://api.mailgun.net/v3"),
+                                "Mailgun integration for sending emails.",
+                                "ApiKey",
+                                "v3",
+                                "https://api.mailgun.net/v3",
+                                "mailgun",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "googlemaps",
+                                true,
+                                "https://cdn.simpleicons.org/googlemaps",
+                                Arrays.asList("maps", "google", "geocoding"),
+                                Map.of(
+                                                "api_key", ""),
+                                "Google Maps Geocoding API integration.",
+                                "ApiKey",
+                                "v1",
+                                "https://maps.googleapis.com/maps/api",
+                                "googlemaps",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "mapbox",
+                                true,
+                                "https://cdn.simpleicons.org/mapbox",
+                                Arrays.asList("maps", "mapbox", "geocoding"),
+                                Map.of(
+                                                "access_token", ""),
+                                "Mapbox Geocoding API integration.",
+                                "ApiKey",
+                                "v5",
+                                "https://api.mapbox.com/geocoding/v5",
+                                "mapbox",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "awss3",
+                                true,
+                                "https://cdn.simpleicons.org/amazons3",
+                                Arrays.asList("aws", "s3", "storage"),
+                                Map.of(
+                                                "access_key_id", "",
+                                                "secret_access_key", "",
+                                                "region", "us-east-1",
+                                                "bucket", "",
+                                                "session_token", ""),
+                                "AWS S3 integration for listing, uploading, downloading and deleting objects.",
+                                "ApiKey",
+                                "v4-signature",
+                                "https://s3.<region>.amazonaws.com",
+                                "awss3",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "googlecloudstorage",
+                                true,
+                                "https://cdn.simpleicons.org/googlecloudstorage",
+                                Arrays.asList("gcp", "storage", "bucket"),
+                                Map.of(
+                                                "bucket", "",
+                                                "service_account_json", "",
+                                                "client_email", "",
+                                                "private_key", "",
+                                                "project_id", ""),
+                                "Google Cloud Storage integration for object operations.",
+                                "ServiceAccount",
+                                "v1",
+                                "https://storage.googleapis.com/storage/v1",
+                                "googlecloudstorage",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "github",
+                                true,
+                                "https://cdn.simpleicons.org/github",
+                                Arrays.asList("github", "repo", "issues"),
+                                Map.of(
+                                                "token", ""),
+                                "GitHub REST API integration for repository and issue operations.",
+                                "ApiToken",
+                                "2022-11-28",
+                                "https://api.github.com",
+                                "github",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "mixpanel",
+                                true,
+                                "https://cdn.simpleicons.org/mixpanel",
+                                Arrays.asList("analytics", "mixpanel", "events"),
+                                Map.of(
+                                                "project_token", ""),
+                                "Mixpanel integration for event tracking and profile updates.",
+                                "ApiKey",
+                                "v2",
+                                "https://api.mixpanel.com",
+                                "mixpanel",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "anthropic",
+                                true,
+                                "https://cdn.simpleicons.org/anthropic",
+                                Arrays.asList("ai", "llm", "anthropic"),
+                                Map.of(
+                                                "api_key", "",
+                                                "model", ""),
+                                "Anthropic Messages API integration for text generation.",
+                                "ApiKey",
+                                "v1",
+                                "https://api.anthropic.com/v1",
+                                "anthropic",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "sendgrid",
+                                true,
+                                "https://cdn.simpleicons.org/sendgrid",
+                                Arrays.asList("email", "sendgrid"),
+                                Map.of(
+                                                "api_key", "",
+                                                "from_email", ""),
+                                "SendGrid integration for transactional email sending.",
+                                "ApiKey",
+                                "v3",
+                                "https://api.sendgrid.com/v3",
+                                "sendgrid",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "mailgun",
+                                true,
+                                "https://cdn.simpleicons.org/mailgun",
+                                Arrays.asList("email", "mailgun"),
+                                Map.of(
+                                                "api_key", "",
+                                                "domain", "",
+                                                "base_url", "https://api.mailgun.net/v3"),
+                                "Mailgun integration for sending emails.",
+                                "ApiKey",
+                                "v3",
+                                "https://api.mailgun.net/v3",
+                                "mailgun",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "googlemaps",
+                                true,
+                                "https://cdn.simpleicons.org/googlemaps",
+                                Arrays.asList("maps", "google", "geocoding"),
+                                Map.of("api_key", ""),
+                                "Google Maps Geocoding API integration.",
+                                "ApiKey",
+                                "v1",
+                                "https://maps.googleapis.com/maps/api",
+                                "googlemaps",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "mapbox",
+                                true,
+                                "https://cdn.simpleicons.org/mapbox",
+                                Arrays.asList("maps", "mapbox", "geocoding"),
+                                Map.of("access_token", ""),
+                                "Mapbox Geocoding API integration.",
+                                "ApiKey",
+                                "v5",
+                                "https://api.mapbox.com/geocoding/v5",
+                                "mapbox",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "awss3",
+                                true,
+                                "https://cdn.simpleicons.org/amazons3",
+                                Arrays.asList("aws", "s3", "storage"),
+                                Map.of(
+                                                "access_key_id", "",
+                                                "secret_access_key", "",
+                                                "region", "us-east-1",
+                                                "bucket", "",
+                                                "session_token", ""),
+                                "AWS S3 integration for listing, uploading, downloading and deleting objects.",
+                                "ApiKey",
+                                "v4-signature",
+                                "https://s3.<region>.amazonaws.com",
+                                "awss3",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "googlecloudstorage",
+                                true,
+                                "https://cdn.simpleicons.org/googlecloudstorage",
+                                Arrays.asList("gcp", "storage", "bucket"),
+                                Map.of(
+                                                "bucket", "",
+                                                "service_account_json", "",
+                                                "client_email", "",
+                                                "private_key", "",
+                                                "project_id", ""),
+                                "Google Cloud Storage integration for object operations.",
+                                "ServiceAccount",
+                                "v1",
+                                "https://storage.googleapis.com/storage/v1",
+                                "googlecloudstorage",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "github",
+                                true,
+                                "https://cdn.simpleicons.org/github",
+                                Arrays.asList("github", "repo", "issues"),
+                                Map.of("token", ""),
+                                "GitHub REST API integration for repository and issue operations.",
+                                "ApiToken",
+                                "2022-11-28",
+                                "https://api.github.com",
+                                "github",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "mixpanel",
+                                true,
+                                "https://cdn.simpleicons.org/mixpanel",
+                                Arrays.asList("analytics", "mixpanel", "events"),
+                                Map.of("project_token", ""),
+                                "Mixpanel integration for event tracking and profile updates.",
+                                "ApiKey",
+                                "v2",
+                                "https://api.mixpanel.com",
+                                "mixpanel",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "cloudflare",
+                                true,
+                                "https://cdn.simpleicons.org/cloudflare",
+                                Arrays.asList("cloudflare", "dns", "cdn"),
+                                Map.of(
+                                                "api_token", "",
+                                                "zone_id", ""),
+                                "Cloudflare integration for zones, cache purge, and DNS records.",
+                                "ApiToken",
+                                "v4",
+                                "https://api.cloudflare.com/client/v4",
+                                "cloudflare",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "hubspot",
+                                true,
+                                "https://cdn.simpleicons.org/hubspot",
+                                Arrays.asList("crm", "hubspot"),
+                                Map.of(
+                                                "access_token", "",
+                                                "token", ""),
+                                "HubSpot CRM integration for contact operations.",
+                                "OAuth2",
+                                "v3",
+                                "https://api.hubapi.com",
+                                "hubspot",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "intercom",
+                                true,
+                                "https://cdn.simpleicons.org/intercom",
+                                Arrays.asList("crm", "support", "intercom"),
+                                Map.of(
+                                                "access_token", "",
+                                                "token", ""),
+                                "Intercom integration for contact operations.",
+                                "OAuth2",
+                                "v2.11",
+                                "https://api.intercom.io",
+                                "intercom",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "shopify",
+                                true,
+                                "https://cdn.simpleicons.org/shopify",
+                                Arrays.asList("ecommerce", "shopify"),
+                                Map.of(
+                                                "shop_domain", "",
+                                                "access_token", "",
+                                                "api_version", "2025-01"),
+                                "Shopify Admin API integration for products.",
+                                "ApiToken",
+                                "2025-01",
+                                "https://{shop}.myshopify.com/admin/api",
+                                "shopify",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "microsoftgraph",
+                                true,
+                                "https://cdn.simpleicons.org/microsoft",
+                                Arrays.asList("microsoft", "graph", "mail"),
+                                Map.of(
+                                                "access_token", "",
+                                                "token", ""),
+                                "Microsoft Graph integration for profile and mail operations.",
+                                "OAuth2",
+                                "v1.0",
+                                "https://graph.microsoft.com/v1.0",
+                                "microsoftgraph",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "googleworkspace",
+                                true,
+                                "https://cdn.simpleicons.org/googleworkspace",
+                                Arrays.asList("google", "workspace", "admin"),
+                                Map.of(
+                                                "access_token", "",
+                                                "token", ""),
+                                "Google Workspace Admin SDK integration for user operations.",
+                                "OAuth2",
+                                "v1",
+                                "https://admin.googleapis.com/admin/directory/v1",
+                                "googleworkspace",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "oraclecloud",
+                                true,
+                                "https://cdn.simpleicons.org/oracle",
+                                Arrays.asList("oracle", "cloud", "object-storage"),
+                                Map.of(
+                                                "base_url", "",
+                                                "token", "",
+                                                "namespace", ""),
+                                "Oracle Cloud Object Storage integration.",
+                                "BearerToken",
+                                "v1",
+                                "https://objectstorage.<region>.oraclecloud.com",
+                                "oraclecloud",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "servicenow",
+                                true,
+                                "https://cdn.simpleicons.org/servicenow",
+                                Arrays.asList("itsm", "servicenow"),
+                                Map.of(
+                                                "instance_url", "",
+                                                "username", "",
+                                                "password", ""),
+                                "ServiceNow table API integration.",
+                                "BasicAuth",
+                                "v1",
+                                "https://{instance}.service-now.com/api/now",
+                                "servicenow",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "snowflake",
+                                true,
+                                "https://cdn.simpleicons.org/snowflake",
+                                Arrays.asList("data", "warehouse", "snowflake"),
+                                Map.of(
+                                                "account_identifier", "",
+                                                "token", "",
+                                                "warehouse", "",
+                                                "database", "",
+                                                "schema", ""),
+                                "Snowflake SQL API integration for query execution.",
+                                "BearerToken",
+                                "v2",
+                                "https://{account}.snowflakecomputing.com/api/v2",
+                                "snowflake",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "zendesk",
+                                true,
+                                "https://cdn.simpleicons.org/zendesk",
+                                Arrays.asList("support", "zendesk", "tickets"),
+                                Map.of(
+                                                "subdomain", "",
+                                                "email", "",
+                                                "api_token", ""),
+                                "Zendesk support ticket integration.",
+                                "ApiToken",
+                                "v2",
+                                "https://{subdomain}.zendesk.com/api/v2",
+                                "zendesk",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "salesforce",
+                                true,
+                                "https://cdn.simpleicons.org/salesforce",
+                                Arrays.asList("crm", "salesforce"),
+                                Map.of(
+                                                "access_token", "",
+                                                "instance_url", "",
+                                                "api_version", "v61.0"),
+                                "Salesforce REST API integration for SOQL and record operations.",
+                                "OAuth2",
+                                "v61.0",
+                                "https://{instance}.my.salesforce.com/services/data",
+                                "salesforce",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "cloudflare",
+                                true,
+                                "https://cdn.simpleicons.org/cloudflare",
+                                Arrays.asList("cloudflare", "dns", "cdn"),
+                                Map.of(
+                                                "api_token", "",
+                                                "zone_id", ""),
+                                "Cloudflare integration for zones, cache purge, and DNS records.",
+                                "ApiToken",
+                                "v4",
+                                "https://api.cloudflare.com/client/v4",
+                                "cloudflare",
+                                "",
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
                                 "jira",
                                 true,
                                 "https://upload.wikimedia.org/wikipedia/commons/8/8b/Atlassian_logo.svg",

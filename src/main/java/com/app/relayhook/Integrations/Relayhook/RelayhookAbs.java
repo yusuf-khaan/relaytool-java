@@ -13,5 +13,6 @@ public interface RelayhookAbs {
 
     abstract public JsonNode getProvidersMetaData(List<String> providersList);
     abstract public JsonNode executeAutomationRequest(JsonNode map, String action, String provider, List<SchemaData> schemaData, String relaytoken, WorkflowNodeExecution workflowNodeExecution);
+    abstract public JsonNode executeAutomationRequest(JsonNode map, String action, String provider, List<SchemaData> schemaData, String relaytoken);
 
 }

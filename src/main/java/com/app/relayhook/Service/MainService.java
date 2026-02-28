@@ -34,6 +34,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.app.relayhook.Configs.AppConfig;
 import com.app.relayhook.DTO.IntegrationsDTO;
 import com.app.relayhook.DTO.WorkflowDTO;
+import com.app.relayhook.DTO.WorkflowDataWriteDTO;
 import com.app.relayhook.DTO.WorkflowNodesDTO;
 import com.app.relayhook.DTO.WorkflowRequestsDTO;
 import com.app.relayhook.DTO.WorkflowResponseDTO;
@@ -51,6 +52,7 @@ import com.app.relayhook.Models.WorkflowExecution;
 import com.app.relayhook.Models.WorkflowNodeExecution;
 import com.app.relayhook.Models.WorkflowNodes;
 import com.app.relayhook.Models.WorkflowRequests;
+import com.app.relayhook.Models.WorkflowNodes.SchemaData;
 import com.app.relayhook.Repository.ScheduledChangesRepository;
 import com.app.relayhook.Repository.SystemIntegrationsRepository;
 import com.app.relayhook.Repository.UserIntegrationsCredentialsRepository;
@@ -93,6 +95,7 @@ public class MainService {
     private final WorkflowExecutionRepository workflowExecutionRepository;
     private final WorkflowNodeExecutionRepository workflowNodeExecutionRepository;
     private final MailAbs mailAbs;
+    private final RelayhookAbs relayhook;
 
     @Transactional
     public Object saveWorkflow(Long userId, WorkflowDTO dto) {
@@ -392,6 +395,30 @@ public class MainService {
                 .findBySlugAndUser_Id(slug, userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Credentials not exist"));
         return credentials;
+    }
+
+    public Object TestIntegrationNode(JsonNode json, Long userId) {
+        JsonNode requestBody = json.path("data");
+        String provider = json.path("provider").asText();
+        String action = json.path("action").asText();
+        List<SchemaData> schemaData = json.path("schemaData").isMissingNode() ? null
+                : objectMapper.convertValue(json.path("schemaData"), new TypeReference<List<SchemaData>>() {
+                });
+        Users user= usersRepository.findById(userId).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "UNAUTHORIZED"));
+        return relayhook.executeAutomationRequest(requestBody, action, provider, schemaData, user.getRelaytoken());
+    }
+
+    public Workflow editWorkflowDetails(WorkflowDataWriteDTO map, Long id, Long userId) {
+        Workflow workflow = workflowRepository.findByIdAndUser_Id(id, userId);
+        if (workflow == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Workflow not found");
+        }
+        try {
+            objectMapper.updateValue(workflow, map);
+        } catch (Exception e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid update data");
+        }
+        return workflowRepository.save(workflow);
     }
 
     public Page<ScheduleChanges> getScheduledChanges(Pageable pageable, String search, Long userId,

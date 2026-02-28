@@ -7,4 +7,6 @@ public interface MailAbs {
 
 
     abstract Object sendTemplateMail(String to[], String subject, String templateName,Map<String,Object> payload);
+
+    abstract Map<String, String> sendPlainTextMail(String to, String subject, String body);
 }
