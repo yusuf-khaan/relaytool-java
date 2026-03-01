@@ -49,7 +49,7 @@ public class Workflow {
 
     private Boolean runWorkflowWithoutRelaytoken = true;
 
-    private Boolean publishWorkflow = false;
+    private String publishingStatus = "not_published";
 
     @Type(JsonType.class)
     @Column(columnDefinition = "jsonb")

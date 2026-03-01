@@ -11,11 +11,13 @@ import com.app.relayhook.Models.Users;
 import com.app.relayhook.Models.Workflow;
 
 @Repository
-public interface WorkflowRepository extends JpaRepository<Workflow, Long>{
+public interface WorkflowRepository extends JpaRepository<Workflow, Long> {
 
     Page<Workflow> findByUserId(Long userId, Pageable pageable);
+    Page<Workflow> findByUserIdOrderByUpdatedAtDesc(Long userId, Pageable pageable);
 
     Page<Workflow> findByUserIdAndNameContainingIgnoreCase(Long userId, String search, Pageable pageable);
+    Page<Workflow> findByUserIdAndNameContainingIgnoreCaseOrderByUpdatedAtDesc(Long userId, String search, Pageable pageable);
 
     Long countByUserId(Long userId);
 
@@ -24,4 +26,11 @@ public interface WorkflowRepository extends JpaRepository<Workflow, Long>{
     Workflow findByIdAndUser_Id(long workflowId, Long userId);
 
     Optional<Workflow> findByWorkflowSecretId(String workflowSecretId);
+
+    Page<Workflow> findByPublishingStatusOrderByCreatedAtDesc(
+            String publishingStatus,
+            Pageable pageable);
+
+    Page<Workflow> findByPublishingStatusAndNameContainingIgnoreCase(String publishingStatus, String search,
+            Pageable pageable);
 }

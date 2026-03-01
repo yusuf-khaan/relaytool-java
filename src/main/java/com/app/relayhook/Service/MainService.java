@@ -108,6 +108,9 @@ public class MainService {
 
     @Value("${app.password-reset.confirm-url:https://relayhook.in/re-authenticate-user}")
     private String passwordResetConfirmUrl;
+    
+    @Value("${app.workflow-review.base-url:http://localhost:8080}")
+    private String workflowReviewBaseUrl;
 
     @Transactional
     public Object saveWorkflow(Long userId, WorkflowDTO dto) {
@@ -327,27 +330,77 @@ public class MainService {
                 req.getScheduledTimeToContact()));
     }
 
+    public Map<String, Object> reviewWorkflow(Long id) {
+        Workflow workflow = workflowRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Workflow request not found"));
+        workflow.setPublishingStatus("under_review");
+        Workflow savedWorkflow = workflowRepository.save(workflow);
+        String publishUrl = workflowReviewBaseUrl + "/api/v1/review-workflow-action/" + savedWorkflow.getId()
+                + "?decision=publish";
+        String notPublishUrl = workflowReviewBaseUrl + "/api/v1/review-workflow-action/" + savedWorkflow.getId()
+                + "?decision=not_publish";
+        Map<String, Object> mailPayload = Map.of(
+                "requestId", savedWorkflow.getId(),
+                "name", savedWorkflow.getName(),
+                "email", savedWorkflow.getUser().getEmail(),
+                "description", savedWorkflow.getDescription(),
+                "status", savedWorkflow.getPublishingStatus(),
+                "publishUrl", publishUrl,
+                "notPublishUrl", notPublishUrl);
+        mailAbs.sendTemplateMail(
+                new String[] { "thekhanyusuf096@gmail.com" },
+                "Workflow Request Moved To Under Review",
+                "workflow-under-review",
+                mailPayload);
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Workflow request moved to under_review");
+        response.put("id", savedWorkflow.getId());
+        response.put("status", savedWorkflow.getPublishingStatus());
+        return response;
+    }
+
+    public Map<String, Object> reviewWorkflowAction(Long id, String decision) {
+        Workflow workflow = workflowRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Workflow not found"));
+
+        String normalizedDecision = decision == null ? "" : decision.trim().toLowerCase();
+        String nextStatus;
+        if ("publish".equals(normalizedDecision)) {
+            nextStatus = "published";
+        } else if ("not_publish".equals(normalizedDecision)) {
+            nextStatus = "not_published";
+        } else {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid decision. Use publish or not_publish");
+        }
+
+        workflow.setPublishingStatus(nextStatus);
+        Workflow savedWorkflow = workflowRepository.save(workflow);
+        return Map.of(
+                "message", "Workflow review decision applied",
+                "id", savedWorkflow.getId(),
+                "status", savedWorkflow.getPublishingStatus());
+    }
+
      public Page<WorkflowResponseDTO> getOfficialWorkflows(String search, Pageable pageable) {
-        return new PageImpl<>(null);
-        // Long userId = 1L;
-        // Page<WorkflowResponseDTO> workflowPage;
-        // Page<Workflow> workflow;
-        // if (search == null || search.isBlank()) {
-        //     workflow = workflowRepository.findByUserId(userId, pageable);
-        // } else {
-        //     workflow = workflowRepository.findByUserIdAndNameContainingIgnoreCase(userId, search, pageable);
-        // }
-        // workflowPage = workflow.map(wf -> new WorkflowResponseDTO(
-        //         wf.getId(),
-        //         wf.getName(),
-        //         wf.getDescription(),
-        //         Stream.concat(wf.getTrigger().stream(), Stream.of("Webhook")).toList(),
-        //         wf.getCanExecuteParallel(),
-        //         wf.getIsActive(),
-        //         List.of("Development"),
-        //         wf.getWebhookUrl(),
-        //         wf.getUpdatedAt().toLocalDate()));
-        // return workflowPage;
+        Page<WorkflowResponseDTO> workflowPage;
+        Page<Workflow> workflow;
+        if (search == null || search.isBlank()) {
+            workflow = workflowRepository.findByPublishingStatusOrderByCreatedAtDesc("published", pageable);
+        } else {
+            workflow = workflowRepository.findByPublishingStatusAndNameContainingIgnoreCase("published", search, pageable);
+        }
+        workflowPage = workflow.map(wf -> new WorkflowResponseDTO(
+                wf.getId(),
+                wf.getName(),
+                wf.getDescription(),
+                Stream.concat(wf.getTrigger().stream(), Stream.of("Webhook")).toList(),
+                wf.getCanExecuteParallel(),
+                wf.getIsActive(),
+                wf.getTags(),
+                wf.getWebhookUrl(),
+                wf.getPublishingStatus(),
+                wf.getUpdatedAt().toLocalDate()));
+        return workflowPage;
     }
 
     public Page<WorkflowResponseDTO> getUserWorkflows(HttpServletRequest request, String search, Pageable pageable) {
@@ -355,9 +408,9 @@ public class MainService {
         Page<WorkflowResponseDTO> workflowPage;
         Page<Workflow> workflow;
         if (search == null || search.isBlank()) {
-            workflow = workflowRepository.findByUserId(userId, pageable);
+            workflow = workflowRepository.findByUserIdOrderByUpdatedAtDesc(userId, pageable);
         } else {
-            workflow = workflowRepository.findByUserIdAndNameContainingIgnoreCase(userId, search, pageable);
+            workflow = workflowRepository.findByUserIdAndNameContainingIgnoreCaseOrderByUpdatedAtDesc(userId, search, pageable);
         }
         workflowPage = workflow.map(wf -> new WorkflowResponseDTO(
                 wf.getId(),
@@ -368,6 +421,7 @@ public class MainService {
                 wf.getIsActive(),
                 List.of("Development"),
                 wf.getWebhookUrl(),
+                wf.getPublishingStatus(),
                 wf.getUpdatedAt().toLocalDate()));
         return workflowPage;
     }

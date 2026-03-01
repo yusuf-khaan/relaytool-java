@@ -12,5 +12,6 @@ public record WorkflowResponseDTO(
     Boolean isActive,
     List<String> tags,
     String Webhookurl,
+    String publishingStatus,
     LocalDate updatedAt
 ) {}

@@ -49,7 +49,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll() // Allow all preflight
                         .requestMatchers("/auth/**", "/actuator/health", "/v1/hook/**",
-                                "/api/v1/confirm-password-reset", "/api/v1/send-new-password")
+                                "/api/v1/confirm-password-reset", "/api/v1/send-new-password",
+                                "/api/v1/review-workflow-action/**")
                         .permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

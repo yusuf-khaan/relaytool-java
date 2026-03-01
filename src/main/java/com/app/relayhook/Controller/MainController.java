@@ -69,6 +69,19 @@ public class MainController {
         return Map.of("secret", mainService.getWorkflowSecret(id));
     }
 
+    @GetMapping("/review-workflow/{id}")
+    public Map<String, Object> reviewWorkflow(HttpServletRequest request,
+            @PathVariable Long id) {
+        return mainService.reviewWorkflow(id);
+    }
+
+    @GetMapping("/review-workflow-action/{id}")
+    public Map<String, Object> reviewWorkflowAction(
+            @PathVariable Long id,
+            @RequestParam String decision) {
+        return mainService.reviewWorkflowAction(id, decision);
+    }
+
     @GetMapping("/get-official-workflows")
     public Page<WorkflowResponseDTO> getOfficialWorkflows(HttpServletRequest request,
             @RequestParam(required = false) String search,
