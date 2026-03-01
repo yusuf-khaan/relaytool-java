@@ -123,6 +123,9 @@ public class MainService {
         } else {
             workflow.setUser(users);
         }
+        if(workflow.getUser().getId()!= userId){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "UNAUTHORIZED");
+        }
         workflow.setName(dto.getName());
         workflow.setDescription(dto.getDescription());
 
