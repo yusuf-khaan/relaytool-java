@@ -42,7 +42,9 @@ public class Workflow {
 
     private String name;
 
+    @Column(length = 10000)
     private String description;
+    
     private String avatar;
 
     private String workflowSecretId = java.util.UUID.randomUUID().toString();
