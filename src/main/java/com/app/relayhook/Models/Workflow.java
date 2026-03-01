@@ -42,7 +42,7 @@ public class Workflow {
 
     private String name;
 
-    @Column(length = 10000)
+    // @Column(length = 10000)
     private String description;
     
     private String avatar;
