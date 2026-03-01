@@ -3,14 +3,9 @@ package com.app.relayhook.SeederService;
 import com.app.relayhook.Models.SystemIntegrations;
 import com.app.relayhook.Repository.SystemIntegrationsRepository;
 
-import jakarta.persistence.EntityManager;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.data.jpa.repository.Modifying;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
@@ -19,13 +14,6 @@ public class MasterSeeder implements CommandLineRunner {
 
         @Autowired
         private SystemIntegrationsRepository systemIntegrationsRepository;
-
-        @Autowired
-        private final EntityManager entityManager;
-
-        MasterSeeder(EntityManager entityManager) {
-                this.entityManager = entityManager;
-        }
 
         @Override
         public void run(String... args) {
@@ -862,16 +850,8 @@ public class MasterSeeder implements CommandLineRunner {
                 System.exit(0);
         }
 
-        @Transactional
         public void removeDuplicate() {
-
-                entityManager.createNativeQuery("""
-                                    DELETE FROM system_integrations a
-                                    USING system_integrations b
-                                    WHERE a.id > b.id
-                                    AND a.provider = b.provider
-                                """).executeUpdate();
-
+                systemIntegrationsRepository.deleteDuplicateProviders();
         }
 
         private void seedDraftWorkflows() {
