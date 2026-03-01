@@ -3,9 +3,14 @@ package com.app.relayhook.SeederService;
 import com.app.relayhook.Models.SystemIntegrations;
 import com.app.relayhook.Repository.SystemIntegrationsRepository;
 
+import jakarta.persistence.EntityManager;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
@@ -14,6 +19,13 @@ public class MasterSeeder implements CommandLineRunner {
 
         @Autowired
         private SystemIntegrationsRepository systemIntegrationsRepository;
+
+        @Autowired
+        private final EntityManager entityManager;
+
+        MasterSeeder(EntityManager entityManager) {
+                this.entityManager = entityManager;
+        }
 
         @Override
         public void run(String... args) {
@@ -769,7 +781,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 "salesforce",
                                 true,
-                                "https://cdn.simpleicons.org/salesforce",
+                                "https://imgs.search.brave.com/lwSbzlaufrR8gsJ0k6g1jJ9h9DHq_1RY5zNa7lxCxxA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4t/aWNvbnMtcG5nLmZs/YXRpY29uLmNvbS81/MTIvNTk2OC81OTY4/OTE0LnBuZw",
                                 Arrays.asList("crm", "salesforce"),
                                 Map.of(
                                                 "access_token", "",
@@ -843,7 +855,23 @@ public class MasterSeeder implements CommandLineRunner {
                         systemIntegrationsRepository.save(integration);
                 }
                 System.out.println(">>> SystemIntegrations SEEDING DONE <<<");
+
+                System.out.println(">>> Removing Duplicates Now <<<");
+                removeDuplicate();
+                System.out.println(">>> Duplicates Removed <<<");
                 System.exit(0);
+        }
+
+        @Transactional
+        public void removeDuplicate() {
+
+                entityManager.createNativeQuery("""
+                                    DELETE FROM system_integrations a
+                                    USING system_integrations b
+                                    WHERE a.id > b.id
+                                    AND a.provider = b.provider
+                                """).executeUpdate();
+
         }
 
         private void seedDraftWorkflows() {
