@@ -169,42 +169,6 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                // integrations.add(new SystemIntegrations(
-                // null,
-                // "instagram",
-                // true,
-                // "https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg",
-                // Arrays.asList("social", "facebook-meta"),
-                // Map.of(
-                // "scopes", "basic,media",
-                // "access_token", ""),
-                // "Instagram API integration for post insights and publishing.",
-                // "OAuth2",
-                // "v1",
-                // "https://graph.instagram.com/",
-                // "instagram",
-                // "https://yourdomain.com/api/integrations/instagram/callback",
-                // null,
-                // null));
-
-                // integrations.add(new SystemIntegrations(
-                // null,
-                // "facebook",
-                // true,
-                // "https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg",
-                // Arrays.asList("social", "facebook-meta"),
-                // Map.of(
-                // "scopes", "basic,media",
-                // "access_token", ""),
-                // "Instagram API integration for post insights and publishing.",
-                // "OAuth2",
-                // "v1",
-                // "https://graph.instagram.com/",
-                // "instagram",
-                // "https://yourdomain.com/api/integrations/instagram/callback",
-                // null,
-                // null));
-
                 integrations.add(new SystemIntegrations(
                                 null,
                                 "telegram",
@@ -467,24 +431,6 @@ public class MasterSeeder implements CommandLineRunner {
                                 "v2",
                                 "https://api.mixpanel.com",
                                 "mixpanel",
-                                "",
-                                null,
-                                null));
-
-                integrations.add(new SystemIntegrations(
-                                null,
-                                "anthropic",
-                                true,
-                                "https://cdn.simpleicons.org/anthropic",
-                                Arrays.asList("ai", "llm", "anthropic"),
-                                Map.of(
-                                                "api_key", "",
-                                                "model", ""),
-                                "Anthropic Messages API integration for text generation.",
-                                "ApiKey",
-                                "v1",
-                                "https://api.anthropic.com/v1",
-                                "anthropic",
                                 "",
                                 null,
                                 null));
