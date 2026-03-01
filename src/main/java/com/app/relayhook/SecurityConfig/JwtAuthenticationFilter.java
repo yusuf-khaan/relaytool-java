@@ -64,7 +64,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         // Exclude paths that should not trigger JWT authentication
         boolean skip = path.startsWith("/auth/") ||
-                path.startsWith("/actuator/health") || path.startsWith("/v1/hook");
+                path.startsWith("/actuator/health") || path.startsWith("/v1/hook")
+                || path.startsWith("/api/v1/confirm-password-reset")
+                || path.startsWith("/api/v1/send-new-password");
         log.info("shouldNotFilter = {}", skip);
         return skip;
     }
@@ -75,6 +77,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             UserDetails userDetails = customUserDetailService.loadUserByUsername(email);
+
+            jwtService.throwErrorOnJwtBlackListedToken(jwt);
 
             if (jwtService.validateToken(jwt, userDetails)) {
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(

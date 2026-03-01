@@ -1,6 +1,8 @@
 package com.app.relayhook.Service;
 
 import java.security.SecureRandom;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
@@ -18,6 +20,7 @@ import java.util.stream.StreamSupport;
 import javax.xml.bind.ValidationException;
 
 import org.springframework.boot.autoconfigure.security.SecurityProperties.User;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -43,6 +46,7 @@ import com.app.relayhook.Enums.NodeType;
 import com.app.relayhook.Integrations.Mail.MailAbs;
 import com.app.relayhook.Integrations.Relayhook.RelayhookAbs;
 import com.app.relayhook.Logs.NodeErrorLogger;
+import com.app.relayhook.Models.BlackListedJWT;
 import com.app.relayhook.Models.ScheduleChanges;
 import com.app.relayhook.Models.SystemIntegrations;
 import com.app.relayhook.Models.UserIntegrationsCredentials;
@@ -53,6 +57,7 @@ import com.app.relayhook.Models.WorkflowNodeExecution;
 import com.app.relayhook.Models.WorkflowNodes;
 import com.app.relayhook.Models.WorkflowRequests;
 import com.app.relayhook.Models.WorkflowNodes.SchemaData;
+import com.app.relayhook.Repository.BlackListedJwtRepository;
 import com.app.relayhook.Repository.ScheduledChangesRepository;
 import com.app.relayhook.Repository.SystemIntegrationsRepository;
 import com.app.relayhook.Repository.UserIntegrationsCredentialsRepository;
@@ -71,6 +76,9 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -96,6 +104,10 @@ public class MainService {
     private final WorkflowNodeExecutionRepository workflowNodeExecutionRepository;
     private final MailAbs mailAbs;
     private final RelayhookAbs relayhook;
+    private final BlackListedJwtRepository blackListedJWTRepository;
+
+    @Value("${app.password-reset.confirm-url:https://relayhook.in/re-authenticate-user}")
+    private String passwordResetConfirmUrl;
 
     @Transactional
     public Object saveWorkflow(Long userId, WorkflowDTO dto) {
@@ -491,17 +503,69 @@ public class MainService {
         return Map.of("message", "User details updated successfully");
     }
 
-    public Map<String, String> sendNewPassword(Long userId) {
-        Users user = usersRepository.findById(userId)
+    public Map<String, String> sendNewPassword(Map<String,String> map) {
+        String email = map.get("email");
+        Users user = usersRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not found"));
+
+        String token = jwtUtil.generatePasswordResetConfirmationToken(user.getId(), user.getEmail());
+        String resetConfirmationUrl = passwordResetConfirmUrl + "?token="
+                + URLEncoder.encode(token, StandardCharsets.UTF_8);
+
+        Map<String, String> response = new HashMap<>();
+        String[] emails = new String[] { user.getEmail() };
+        mailAbs.sendTemplateMail(emails, "Confirm Password Reset", "password-reset-confirmation",
+                Map.of(
+                        "name", user.getUsername(),
+                        "confirmationUrl", resetConfirmationUrl,
+                        "expiryHours", 5));
+        response.put("message", "Password reset confirmation email sent successfully");
+        return response;
+    }
+
+    public Map<String, String> confirmPasswordReset(String token, String inputEmail) {
+        jwtUtil.throwErrorOnJwtBlackListedToken(token);
+        Claims claims;
+        try {
+            claims = jwtUtil.parsePasswordResetConfirmationToken(token);
+        } catch (ExpiredJwtException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password reset link has expired");
+        } catch (JwtException | IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid password reset link");
+        }
+
+        String tokenType = claims.get("type", String.class);
+        if (!"PASSWORD_RESET_CONFIRM".equals(tokenType)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid password reset link");
+        }
+
+        Long userId = claims.get("userId", Long.class);
+        String email = claims.getSubject();
+        if(inputEmail != null && !inputEmail.isBlank() && !inputEmail.equalsIgnoreCase(email)){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email Validation Failed");
+        }
+        if (userId == null || email == null || email.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid password reset link");
+        }
+
+        Users user = usersRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "User not found"));
+
+        if (!email.equalsIgnoreCase(user.getEmail())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid password reset link");
+        }
+
         String newPassword = generateRandomPassword(10);
         user.setPassword(passwordEncoder.encode(newPassword));
         usersRepository.save(user);
-        Map<String, String> response = new HashMap<>();
+        blackListedJWTRepository.save(new BlackListedJWT(null ,token));
+
         String[] emails = new String[] { user.getEmail() };
-        mailAbs.sendTemplateMail(emails, "Reset Password", "reset-password", Map.of("newPassword", newPassword));
-        response.put("message", "New password generated successfully!");
-        return response;
+        mailAbs.sendTemplateMail(emails, "Reset Password", "reset-password", Map.of(
+                "name", user.getUsername(),
+                "newPassword", newPassword));
+
+        return Map.of("message", "Password reset successfully");
     }
 
     private String generateRandomPassword(int length) {

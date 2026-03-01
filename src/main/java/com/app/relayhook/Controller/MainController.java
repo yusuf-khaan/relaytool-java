@@ -164,10 +164,14 @@ public class MainController {
         return mainService.updateUserDetails(map, userId);
     }
 
-    @GetMapping("/send-new-password")
-    public Map<String, String> SendNewPassword(HttpServletRequest request) {
-        Long userId = (Long) request.getAttribute("userId");
-        return mainService.sendNewPassword(userId);
+    @PostMapping("/send-new-password")
+    public Map<String, String> sendNewPassword(HttpServletRequest request, @RequestBody Map<String,String> map){
+        return mainService.sendNewPassword(map);
+    }
+
+    @GetMapping("/confirm-password-reset")
+    public Map<String, String> confirmPasswordReset(@RequestParam String token , @RequestParam String email){
+        return mainService.confirmPasswordReset(token, email);
     }
 
     @GetMapping("/me")

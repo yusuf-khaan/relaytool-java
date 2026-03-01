@@ -48,7 +48,9 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll() // Allow all preflight
-                        .requestMatchers("/auth/**", "/actuator/health","/v1/hook/**").permitAll()
+                        .requestMatchers("/auth/**", "/actuator/health", "/v1/hook/**",
+                                "/api/v1/confirm-password-reset", "/api/v1/send-new-password")
+                        .permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .formLogin(form -> form.disable())
