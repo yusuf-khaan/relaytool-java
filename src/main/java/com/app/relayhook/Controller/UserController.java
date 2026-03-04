@@ -41,7 +41,7 @@ public class UserController {
     private final JavaMailSender mailSender;
 
     @PostMapping("/register")
-    public Users createUser(HttpServletRequest request, HttpServletResponse response,
+    public Object createUser(HttpServletRequest request, HttpServletResponse response,
             @RequestBody Map<String, String> userDTO) {
         return userService.createUser(userDTO, response);
     }

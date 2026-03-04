@@ -68,7 +68,7 @@ public class UserService {
     private static final long EXPIRATION_MILLIS = 1000L * 60 * 60 * 24 * 7; // 7 days
     private final MailAbs mailAbs;
 
-    public Users createUser(Map<String, String> userDTO, HttpServletResponse response) {
+    public Object createUser(Map<String, String> userDTO, HttpServletResponse response) {
         Optional<Users> existingUser = usersRepository.findByEmail(userDTO.get("email"));
         if (existingUser.isPresent()) {
             throw new RuntimeException("User with this email already exists");
@@ -87,7 +87,12 @@ public class UserService {
                 .maxAge(7 * 24 * 60 * 60) // 7 days
                 .build();
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-        return savedUser;
+        Map<String, Object> map = Map.of(
+                "name", user.getUsername(),
+                "loginDate", new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
+        mailAbs.sendTemplateMail(new String[] { user.getEmail() }, "Welcome to Relayhooks! ", "login-email", map);
+        return Map.of("message", "Registration successful",
+                "navigate", "/hooks/project");
     }
 
     private String generateRandomPassword(int length) {
@@ -113,14 +118,16 @@ public class UserService {
                 .secure(true)
                 .sameSite("None")
                 .path("/")
-                .maxAge(EXPIRATION_MILLIS / 1000) 
+                .maxAge(EXPIRATION_MILLIS / 1000)
                 .build();
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-        Map<String,Object> map = Map.of(
-            "name", user.getUsername(),
-            "loginDate", new SimpleDateFormat("dd-MM-yyyy").format(new Date())
-        );
-        mailAbs.sendTemplateMail(List.of("khanyusuf0966@gmail.com").toArray(new String[0]),"Welcome to Relayhooks! ", "login-email", map);
+        Map<String, Object> map = Map.of(
+                "name", user.getUsername(),
+                "loginDate", new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
+        mailAbs.sendTemplateMail(List.of("khanyusuf0966@gmail.com").toArray(new String[0]),
+                "Someone logged in with email: " + user.getEmail(), "login-email", map);
+        mailAbs.sendTemplateMail(List.of(user.getEmail()).toArray(new String[0]), "Welcome to Relayhooks! ",
+                "login-email", map);
         return Map.of("message", "Login successful",
                 "navigate", "/hooks/project");
     }
