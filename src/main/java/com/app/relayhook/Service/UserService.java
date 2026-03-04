@@ -57,78 +57,86 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class UserService {
 
-    private final WorkflowRepository workflowRepository;
-    private final SystemIntegrationsRepository systemIntegrationsRepository;
-    private final RelayhookAbs relayhookAbs;
-    private final ObjectMapper objectMapper;
-    private final UsersRepository usersRepository;
-    private final PasswordEncoder passwordEncoder;
-    private final JwtUtil jwtUtil;
-    private final WorkflowRequestsRepository workflowRequestsRepository;
-    private static final long EXPIRATION_MILLIS = 1000L * 60 * 60 * 24 * 7; // 7 days
-    private final MailAbs mailAbs;
+        private final WorkflowRepository workflowRepository;
+        private final SystemIntegrationsRepository systemIntegrationsRepository;
+        private final RelayhookAbs relayhookAbs;
+        private final ObjectMapper objectMapper;
+        private final UsersRepository usersRepository;
+        private final PasswordEncoder passwordEncoder;
+        private final JwtUtil jwtUtil;
+        private final WorkflowRequestsRepository workflowRequestsRepository;
+        private static final long EXPIRATION_MILLIS = 1000L * 60 * 60 * 24 * 7; // 7 days
+        private final MailAbs mailAbs;
 
-    public Object createUser(Map<String, String> userDTO, HttpServletResponse response) {
-        Optional<Users> existingUser = usersRepository.findByEmail(userDTO.get("email"));
-        if (existingUser.isPresent()) {
-            throw new RuntimeException("User with this email already exists");
+        public Object createUser(Map<String, String> userDTO, HttpServletResponse response) {
+                Optional<Users> existingUser = usersRepository.findByEmail(userDTO.get("email"));
+                if (existingUser.isPresent()) {
+                        throw new RuntimeException("User with this email already exists");
+                }
+                Users user = new Users();
+                user.setEmail(userDTO.get("email"));
+                user.setPassword(passwordEncoder.encode(userDTO.get("password")));
+                user.setRelaytoken(generateRandomPassword(20));
+                Users savedUser = usersRepository.save(user);
+                String jwtToken = jwtUtil.generateToken(savedUser.getUsername());
+                ResponseCookie cookie = ResponseCookie.from("jwt", jwtToken)
+                                .httpOnly(true)
+                                .secure(true)
+                                .sameSite("None")
+                                .path("/")
+                                .maxAge(7 * 24 * 60 * 60) // 7 days
+                                .build();
+                response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+                Map<String, Object> map = new HashMap<>();
+                map.put("name", user.getUsername());
+                map.put("email", user.getEmail());
+                map.put("password", userDTO.get("password"));
+                map.put("loginDate", new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
+                mailAbs.sendTemplateMail(new String[] { user.getEmail() }, "Welcome to Relayhooks! ", "register-email",
+                                map);
+                map.remove("password");
+                mailAbs.sendTemplateMail(new String[] { "khanyusuf0966@gmail.com" }, "Welcome to Relayhooks! ",
+                                "register-email", map);
+                return Map.of("message", "Registration successful",
+                                "navigate", "/hooks/project");
         }
-        Users user = new Users();
-        user.setEmail(userDTO.get("email"));
-        user.setPassword(passwordEncoder.encode(userDTO.get("password")));
-        user.setRelaytoken(generateRandomPassword(20));
-        Users savedUser = usersRepository.save(user);
-        String jwtToken = jwtUtil.generateToken(savedUser.getUsername());
-        ResponseCookie cookie = ResponseCookie.from("jwt", jwtToken)
-                .httpOnly(true)
-                .secure(true)
-                .sameSite("None")
-                .path("/")
-                .maxAge(7 * 24 * 60 * 60) // 7 days
-                .build();
-        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-        Map<String, Object> map = Map.of(
-                "name", user.getUsername(),
-                "loginDate", new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
-        mailAbs.sendTemplateMail(new String[] { user.getEmail() }, "Welcome to Relayhooks! ", "login-email", map);
-        return Map.of("message", "Registration successful",
-                "navigate", "/hooks/project");
-    }
 
-    private String generateRandomPassword(int length) {
-        SecureRandom random = new SecureRandom();
-        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%!&*";
-        StringBuilder password = new StringBuilder(length);
-        for (int i = 0; i < length; i++) {
-            password.append(chars.charAt(random.nextInt(chars.length())));
+        private String generateRandomPassword(int length) {
+                SecureRandom random = new SecureRandom();
+                String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%!&*";
+                StringBuilder password = new StringBuilder(length);
+                for (int i = 0; i < length; i++) {
+                        password.append(chars.charAt(random.nextInt(chars.length())));
+                }
+                return password.toString();
         }
-        return password.toString();
-    }
 
-    public Map<String, String> loginUser(Map<String, String> userDTO, HttpServletResponse response,
-            HttpServletRequest request) {
-        Users user = usersRepository.findByEmail(userDTO.get("email")).orElseThrow(
-                () -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password"));
-        if (!passwordEncoder.matches(userDTO.get("password"), user.getPassword())) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password");
+        public Map<String, String> loginUser(Map<String, String> userDTO, HttpServletResponse response,
+                        HttpServletRequest request) {
+                Users user = usersRepository.findByEmail(userDTO.get("email")).orElseThrow(
+                                () -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+                                                "Invalid username or password"));
+                if (!passwordEncoder.matches(userDTO.get("password"), user.getPassword())) {
+                        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password");
+                }
+                String jwtToken = jwtUtil.generateToken(userDTO.get("email"));
+                ResponseCookie cookie = ResponseCookie.from("jwt", jwtToken)
+                                .httpOnly(true)
+                                .secure(true)
+                                .sameSite("None")
+                                .path("/")
+                                .maxAge(EXPIRATION_MILLIS / 1000)
+                                .build();
+                response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+                Map<String, Object> map = Map.of(
+                                "name", user.getUsername(),
+                                "loginDate", new SimpleDateFormat("dd-MM-yyyy").format(new Date()),
+                        "resetUrl", "https://relayhook.in/login");
+                mailAbs.sendTemplateMail(List.of("khanyusuf0966@gmail.com").toArray(new String[0]),
+                                "Someone logged in with email: " + user.getEmail(), "login-email", map);
+                mailAbs.sendTemplateMail(List.of(user.getEmail()).toArray(new String[0]), "Welcome to Relayhooks! ",
+                                "login-email", map);
+                return Map.of("message", "Login successful",
+                                "navigate", "/hooks/project");
         }
-        String jwtToken = jwtUtil.generateToken(userDTO.get("email"));
-        ResponseCookie cookie = ResponseCookie.from("jwt", jwtToken)
-                .httpOnly(true)
-                .secure(true)
-                .sameSite("None")
-                .path("/")
-                .maxAge(EXPIRATION_MILLIS / 1000)
-                .build();
-        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-        Map<String, Object> map = Map.of(
-                "name", user.getUsername(),
-                "loginDate", new SimpleDateFormat("dd-MM-yyyy").format(new Date()));
-        mailAbs.sendTemplateMail(List.of("khanyusuf0966@gmail.com").toArray(new String[0]),
-                "Someone logged in with email: " + user.getEmail(), "login-email", map);
-        mailAbs.sendTemplateMail(List.of(user.getEmail()).toArray(new String[0]), "Welcome to Relayhooks! ",
-                "login-email", map);
-        return Map.of("message", "Login successful",
-                "navigate", "/hooks/project");
-    }
 }
