@@ -839,6 +839,581 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
+                // 🔥 OAUTH_REQUIRED
+                // integrations.add(new SystemIntegrations(
+                // null,
+                // "slack",
+                // true,
+                // "https://cdn.simpleicons.org/slack",
+                // Arrays.asList("messaging", "channels"),
+                // Map.of("bot_token", ""),
+                // "Slack integration for posting messages and listing channels.",
+                // "BearerToken",
+                // "v1",
+                // "https://slack.com/api",
+                // "slack",
+                // null,
+                // null,
+                // null));
+
+                // 🟡 OAUTH_RECOMMENDED (Commented until OAuth implemented)
+                // integrations.add(new SystemIntegrations(
+                // null,
+                // "notion",
+                // true,
+                // "https://cdn.simpleicons.org/notion",
+                // Arrays.asList("knowledge-base", "docs"),
+                // Map.of("api_key", ""),
+                // "Notion integration for page creation and search.",
+                // "ApiKey",
+                // "v1",
+                // "https://api.notion.com/v1",
+                // "notion",
+                // null,
+                // null,
+                // null));
+
+                // 🔑 API_KEY_OK (Active)
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "airtable",
+                                true,
+                                "https://cdn.simpleicons.org/airtable",
+                                Arrays.asList("database", "records"),
+                                Map.of("api_key", ""),
+                                "Airtable integration for listing and creating records.",
+                                "ApiKey",
+                                "v0",
+                                "https://api.airtable.com/v0",
+                                "airtable",
+                                null,
+                                null,
+                                null));
+
+                // 🔥 OAUTH_REQUIRED
+                // integrations.add(new SystemIntegrations(
+                // null,
+                // "asana",
+                // true,
+                // "https://cdn.simpleicons.org/asana",
+                // Arrays.asList("project-management", "tasks"),
+                // Map.of("access_token", ""),
+                // "Asana integration for project and task operations.",
+                // "BearerToken",
+                // "v1.0",
+                // "https://app.asana.com/api/1.0",
+                // "asana",
+                // null,
+                // null,
+                // null));
+
+                // 🟡 OAUTH_RECOMMENDED
+                // integrations.add(new SystemIntegrations(
+                // null,
+                // "linear",
+                // true,
+                // "https://cdn.simpleicons.org/linear",
+                // Arrays.asList("issue-tracking", "agile"),
+                // Map.of("api_key", ""),
+                // "Linear integration for team listing and issue creation.",
+                // "ApiKey",
+                // "v1",
+                // "https://api.linear.app/graphql",
+                // "linear",
+                // null,
+                // null,
+                // null));
+
+                // 🔥 OAUTH_REQUIRED (OAuth 1.0)
+                // integrations.add(new SystemIntegrations(
+                // null,
+                // "trello",
+                // true,
+                // "https://cdn.simpleicons.org/trello",
+                // Arrays.asList("boards", "cards"),
+                // Map.of("key", "", "token", ""),
+                // "Trello integration for board and card management.",
+                // "ApiKey+Token",
+                // "v1",
+                // "https://api.trello.com/1",
+                // "trello",
+                // null,
+                // null,
+                // null));
+
+                // 🔑 API_KEY_OK (Active)
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "clickup",
+                                true,
+                                "https://cdn.simpleicons.org/clickup",
+                                Arrays.asList("tasks", "project-management"),
+                                Map.of("api_token", ""),
+                                "ClickUp integration for listing and creating tasks.",
+                                "ApiToken",
+                                "v2",
+                                "https://api.clickup.com/api/v2",
+                                "clickup",
+                                null,
+                                null,
+                                null));
+
+                // 🟡 OAUTH_RECOMMENDED
+                // integrations.add(new SystemIntegrations(
+                // null,
+                // "monday",
+                // true,
+                // "https://www.google.com/s2/favicons?domain=monday.com&sz=256",
+                // Arrays.asList("boards", "work-management"),
+                // Map.of("api_key", ""),
+                // "Monday.com integration for boards and items.",
+                // "ApiKey",
+                // "v2",
+                // "https://api.monday.com/v2",
+                // "monday",
+                // null,
+                // null,
+                // null));
+
+                // 🟡 OAUTH_RECOMMENDED
+                // integrations.add(new SystemIntegrations(
+                // null,
+                // "freshdesk",
+                // true,
+                // "https://www.google.com/s2/favicons?domain=freshdesk.com&sz=256",
+                // Arrays.asList("support", "tickets"),
+                // Map.of("domain", "", "api_key", ""),
+                // "Freshdesk integration for listing and creating tickets.",
+                // "ApiKey",
+                // "v2",
+                // "https://{domain}.freshdesk.com/api/v2",
+                // "freshdesk",
+                // null,
+                // null,
+                // null));
+
+                // 🟡 OAUTH_RECOMMENDED
+                // integrations.add(new SystemIntegrations(
+                // null,
+                // "pipedrive",
+                // true,
+                // "https://www.google.com/s2/favicons?domain=pipedrive.com&sz=256",
+                // Arrays.asList("crm", "sales"),
+                // Map.of("domain", "", "api_token", ""),
+                // "Pipedrive CRM integration for contacts and deals.",
+                // "ApiToken",
+                // "v1",
+                // "https://{domain}.pipedrive.com/api/v1",
+                // "pipedrive",
+                // null,
+                // null,
+                // null));
+
+                // 🔑 API_KEY_OK (Active)
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "brevo",
+                                true,
+                                "https://cdn.simpleicons.org/brevo",
+                                Arrays.asList("email", "marketing"),
+                                Map.of("api_key", ""),
+                                "Brevo integration for sending email and contact management.",
+                                "ApiKey",
+                                "v3",
+                                "https://api.brevo.com/v3",
+                                "brevo",
+                                null,
+                                null,
+                                null));
+
+                // 🔑 API_KEY_OK (Active)
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "resend",
+                                true,
+                                "https://cdn.simpleicons.org/resend",
+                                Arrays.asList("email", "transactional"),
+                                Map.of("api_key", ""),
+                                "Resend integration for transactional email and audience contacts.",
+                                "ApiKey",
+                                "v1",
+                                "https://api.resend.com",
+                                "resend",
+                                null,
+                                null,
+                                null));
+
+                // 🔑 API_KEY_OK (Active)
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "hunter",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=hunter.io&sz=256",
+                                Arrays.asList("lead-gen", "enrichment"),
+                                Map.of("api_key", ""),
+                                "Hunter integration for domain search and email finder.",
+                                "ApiKey",
+                                "v2",
+                                "https://api.hunter.io/v2",
+                                "hunter",
+                                null,
+                                null,
+                                null));
+
+                // 🔑 API_KEY_OK (Active)
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "serpapi",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=serpapi.com&sz=256",
+                                Arrays.asList("search", "news"),
+                                Map.of("api_key", ""),
+                                "SerpApi integration for web and news search automation.",
+                                "ApiKey",
+                                "v1",
+                                "https://serpapi.com",
+                                "serpapi",
+                                null,
+                                null,
+                                null));
+
+                // 🔑 API_KEY_OK (Active)
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "algolia",
+                                true,
+                                "https://cdn.simpleicons.org/algolia",
+                                Arrays.asList("search", "indexing"),
+                                Map.of("app_id", "", "api_key", ""),
+                                "Algolia integration for indexing and searching records.",
+                                "AppId+ApiKey",
+                                "v1",
+                                "https://{appId}-dsn.algolia.net",
+                                "algolia",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "postmark",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=postmarkapp.com&sz=256",
+                                Arrays.asList("email", "transactional"),
+                                Map.of("server_token", ""),
+                                "Postmark integration for sending and listing outbound emails.",
+                                "ApiToken",
+                                "v1",
+                                "https://api.postmarkapp.com",
+                                "postmark",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "mailjet",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=mailjet.com&sz=256",
+                                Arrays.asList("email", "contacts"),
+                                Map.of("api_key", "", "api_secret", ""),
+                                "Mailjet integration for email send and contact operations.",
+                                "ApiKey+Secret",
+                                "v3.1",
+                                "https://api.mailjet.com",
+                                "mailjet",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "plivo",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=plivo.com&sz=256",
+                                Arrays.asList("sms", "messaging"),
+                                Map.of("auth_id", "", "auth_token", ""),
+                                "Plivo integration for SMS send and message listing.",
+                                "AuthId+AuthToken",
+                                "v1",
+                                "https://api.plivo.com/v1",
+                                "plivo",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "razorpay",
+                                true,
+                                "https://cdn.simpleicons.org/razorpay",
+                                Arrays.asList("payments", "billing"),
+                                Map.of("key_id", "", "key_secret", ""),
+                                "Razorpay integration for payment links and payment listing.",
+                                "KeyId+KeySecret",
+                                "v1",
+                                "https://api.razorpay.com/v1",
+                                "razorpay",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "stripe",
+                                true,
+                                "https://cdn.simpleicons.org/stripe",
+                                Arrays.asList("payments", "customers"),
+                                Map.of("api_key", ""),
+                                "Stripe integration for payment links and customer listing.",
+                                "ApiKey",
+                                "v1",
+                                "https://api.stripe.com/v1",
+                                "stripe",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "cohere",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=cohere.com&sz=256",
+                                Arrays.asList("llm", "embeddings"),
+                                Map.of("api_key", ""),
+                                "Cohere integration for text generation and embeddings.",
+                                "ApiKey",
+                                "v1",
+                                "https://api.cohere.com/v1",
+                                "cohere",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "replicate",
+                                true,
+                                "https://cdn.simpleicons.org/replicate",
+                                Arrays.asList("ai", "inference"),
+                                Map.of("api_token", ""),
+                                "Replicate integration for model prediction workflows.",
+                                "ApiToken",
+                                "v1",
+                                "https://api.replicate.com/v1",
+                                "replicate",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "assemblyai",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=assemblyai.com&sz=256",
+                                Arrays.asList("speech-to-text", "audio"),
+                                Map.of("api_key", ""),
+                                "AssemblyAI integration for transcription jobs.",
+                                "ApiKey",
+                                "v2",
+                                "https://api.assemblyai.com/v2",
+                                "assemblyai",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "deepgram",
+                                true,
+                                "https://cdn.simpleicons.org/deepgram",
+                                Arrays.asList("speech", "transcription"),
+                                Map.of("api_key", ""),
+                                "Deepgram integration for speech intelligence workflows.",
+                                "ApiKey",
+                                "v1",
+                                "https://api.deepgram.com/v1",
+                                "deepgram",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "plausible",
+                                true,
+                                "https://cdn.simpleicons.org/plausibleanalytics",
+                                Arrays.asList("analytics", "web"),
+                                Map.of("api_key", "", "base_url", ""),
+                                "Plausible integration for analytics queries and goals.",
+                                "ApiKey",
+                                "v2",
+                                "https://plausible.io",
+                                "plausible",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "amplitude",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=amplitude.com&sz=256",
+                                Arrays.asList("analytics", "events"),
+                                Map.of("api_key", ""),
+                                "Amplitude integration for tracking and identify events.",
+                                "ApiKey",
+                                "v2",
+                                "https://api2.amplitude.com",
+                                "amplitude",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "clearbit",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=clearbit.com&sz=256",
+                                Arrays.asList("enrichment", "contacts"),
+                                Map.of("api_key", ""),
+                                "Clearbit integration for person and company enrichment.",
+                                "ApiKey",
+                                "v2",
+                                "https://person.clearbit.com",
+                                "clearbit",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "abstractapi",
+                                true,
+                                "https://cdn.simpleicons.org/abstract",
+                                Arrays.asList("validation", "enrichment"),
+                                Map.of("api_key", ""),
+                                "AbstractAPI integration for email validation and IP geolocation.",
+                                "ApiKey",
+                                "v1",
+                                "https://abstractapi.com",
+                                "abstractapi",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "ipinfo",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=ipinfo.io&sz=256",
+                                Arrays.asList("ip", "geo"),
+                                Map.of("token", ""),
+                                "ipinfo integration for IP intelligence lookups.",
+                                "Token",
+                                "v1",
+                                "https://ipinfo.io",
+                                "ipinfo",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "digitalocean",
+                                true,
+                                "https://cdn.simpleicons.org/digitalocean",
+                                Arrays.asList("infrastructure", "cloud"),
+                                Map.of("api_token", ""),
+                                "DigitalOcean integration for droplet operations.",
+                                "ApiToken",
+                                "v2",
+                                "https://api.digitalocean.com/v2",
+                                "digitalocean",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "vercel",
+                                true,
+                                "https://cdn.simpleicons.org/vercel",
+                                Arrays.asList("deployment", "hosting"),
+                                Map.of("api_token", ""),
+                                "Vercel integration for project operations.",
+                                "ApiToken",
+                                "v10",
+                                "https://api.vercel.com",
+                                "vercel",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "railway",
+                                true,
+                                "https://cdn.simpleicons.org/railway",
+                                Arrays.asList("deployment", "infrastructure"),
+                                Map.of("api_token", ""),
+                                "Railway integration for project and environment listing.",
+                                "ApiToken",
+                                "v2",
+                                "https://backboard.railway.com/graphql/v2",
+                                "railway",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "supabase",
+                                true,
+                                "https://cdn.simpleicons.org/supabase",
+                                Arrays.asList("database", "backend"),
+                                Map.of("api_key", ""),
+                                "Supabase integration for project management queries.",
+                                "ApiKey",
+                                "v1",
+                                "https://api.supabase.com/v1",
+                                "supabase",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "convertkit",
+                                true,
+                                "https://cdn.simpleicons.org/kit",
+                                Arrays.asList("email-marketing", "subscribers"),
+                                Map.of("api_key", "", "api_secret", ""),
+                                "ConvertKit integration for forms and subscribers.",
+                                "ApiKey",
+                                "v3",
+                                "https://api.convertkit.com/v3",
+                                "convertkit",
+                                null,
+                                null,
+                                null));
+
+                integrations.add(new SystemIntegrations(
+                                null,
+                                "mailerlite",
+                                true,
+                                "https://www.google.com/s2/favicons?domain=mailerlite.com&sz=256",
+                                Arrays.asList("email-marketing", "subscribers"),
+                                Map.of("api_key", ""),
+                                "MailerLite integration for subscriber and group operations.",
+                                "ApiKey",
+                                "v2",
+                                "https://api.mailerlite.com/api/v2",
+                                "mailerlite",
+                                null,
+                                null,
+                                null));
+
                 for (SystemIntegrations integration : integrations) {
                         systemIntegrationsRepository.save(integration);
                 }

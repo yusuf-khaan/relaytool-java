@@ -108,7 +108,7 @@ public class MainService {
 
     @Value("${app.password-reset.confirm-url:https://relayhook.in/re-authenticate-user}")
     private String passwordResetConfirmUrl;
-    
+
     @Value("${app.workflow-review.base-url:http://localhost:8080}")
     private String workflowReviewBaseUrl;
 
@@ -123,7 +123,7 @@ public class MainService {
         } else {
             workflow.setUser(users);
         }
-        if(workflow.getUser().getId()!= userId){
+        if (workflow.getUser().getId() != userId) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "UNAUTHORIZED");
         }
         workflow.setName(dto.getName());
@@ -311,6 +311,28 @@ public class MainService {
         return workflowRequestsRepository.save(workflowRequests);
     }
 
+    public void sendNewIntegrationAnnouncement() {
+        List<SystemIntegrations> integrations = systemIntegrationsRepository
+                .findAll();
+        List<Map<String, String>> integrationList = integrations.stream()
+                .map(integration -> Map.of(
+                        "name", integration.getName(),
+                        "image", integration.getImage()
+                ))
+                .toList();
+        List<Users> users = usersRepository.findAll();
+        for (Users user : users) {
+            Map<String, Object> templateData = Map.of(
+                    "name", user.getUsername(),
+                    "integrations", integrationList);
+            mailAbs.sendTemplateMail(
+                    new String[] { user.getEmail() },
+                    "New Integrations Now Available on Relayhook",
+                    "new-integration-announcement",
+                    templateData);
+        }
+    }
+
     public Page<WorkflowRequestsDTO> getWorkflowRequest(HttpServletRequest request, String search,
             Pageable pageable) {
         Long userId = (Long) request.getAttribute("userId");
@@ -384,13 +406,14 @@ public class MainService {
                 "status", savedWorkflow.getPublishingStatus());
     }
 
-     public Page<WorkflowResponseDTO> getOfficialWorkflows(String search, Pageable pageable) {
+    public Page<WorkflowResponseDTO> getOfficialWorkflows(String search, Pageable pageable) {
         Page<WorkflowResponseDTO> workflowPage;
         Page<Workflow> workflow;
         if (search == null || search.isBlank()) {
             workflow = workflowRepository.findByPublishingStatusOrderByCreatedAtDesc("published", pageable);
         } else {
-            workflow = workflowRepository.findByPublishingStatusAndNameContainingIgnoreCase("published", search, pageable);
+            workflow = workflowRepository.findByPublishingStatusAndNameContainingIgnoreCase("published", search,
+                    pageable);
         }
         workflowPage = workflow.map(wf -> new WorkflowResponseDTO(
                 wf.getId(),
@@ -413,7 +436,8 @@ public class MainService {
         if (search == null || search.isBlank()) {
             workflow = workflowRepository.findByUserIdOrderByUpdatedAtDesc(userId, pageable);
         } else {
-            workflow = workflowRepository.findByUserIdAndNameContainingIgnoreCaseOrderByUpdatedAtDesc(userId, search, pageable);
+            workflow = workflowRepository.findByUserIdAndNameContainingIgnoreCaseOrderByUpdatedAtDesc(userId, search,
+                    pageable);
         }
         workflowPage = workflow.map(wf -> new WorkflowResponseDTO(
                 wf.getId(),
@@ -473,7 +497,8 @@ public class MainService {
         List<SchemaData> schemaData = json.path("schemaData").isMissingNode() ? null
                 : objectMapper.convertValue(json.path("schemaData"), new TypeReference<List<SchemaData>>() {
                 });
-        Users user= usersRepository.findById(userId).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "UNAUTHORIZED"));
+        Users user = usersRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "UNAUTHORIZED"));
         return relayhook.executeAutomationRequest(requestBody, action, provider, schemaData, user.getRelaytoken());
     }
 
@@ -560,7 +585,7 @@ public class MainService {
         return Map.of("message", "User details updated successfully");
     }
 
-    public Map<String, String> sendNewPassword(Map<String,String> map) {
+    public Map<String, String> sendNewPassword(Map<String, String> map) {
         String email = map.get("email");
         Users user = usersRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not found"));
@@ -598,7 +623,7 @@ public class MainService {
 
         Long userId = claims.get("userId", Long.class);
         String email = claims.getSubject();
-        if(inputEmail != null && !inputEmail.isBlank() && !inputEmail.equalsIgnoreCase(email)){
+        if (inputEmail != null && !inputEmail.isBlank() && !inputEmail.equalsIgnoreCase(email)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email Validation Failed");
         }
         if (userId == null || email == null || email.isBlank()) {
@@ -615,7 +640,7 @@ public class MainService {
         String newPassword = generateRandomPassword(10);
         user.setPassword(passwordEncoder.encode(newPassword));
         usersRepository.save(user);
-        blackListedJWTRepository.save(new BlackListedJWT(null ,token));
+        blackListedJWTRepository.save(new BlackListedJWT(null, token));
 
         String[] emails = new String[] { user.getEmail() };
         mailAbs.sendTemplateMail(emails, "Reset Password", "reset-password", Map.of(

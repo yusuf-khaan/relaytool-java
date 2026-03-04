@@ -232,4 +232,9 @@ public class MainController {
         long userId = (long) request.getAttribute("userId");
         return mainService.getWorkflow(userId, id);
     }
+
+    @GetMapping("/send-new-integration-announcement")
+    public void sendNewIntegrationAnnouncement(HttpServletRequest request) {
+        mainService.sendNewIntegrationAnnouncement();
+    }
 }
