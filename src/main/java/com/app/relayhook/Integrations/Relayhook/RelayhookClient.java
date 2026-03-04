@@ -22,6 +22,8 @@ import com.app.relayhook.Models.WorkflowNodeExecution;
 import com.app.relayhook.Models.WorkflowNodes.SchemaData;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import ch.qos.logback.core.pattern.parser.Node;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -71,20 +73,13 @@ public class RelayhookClient implements RelayhookAbs {
                     String.class);
 
             String jsonResponse = response.getBody();
+            NodeErrorLogger.logError("json response is "+jsonResponse);
             if (jsonResponse == null || jsonResponse.isBlank()) {
                 return objectMapper.createObjectNode();
             }
-            HttpStatusCode statusCode = response.getStatusCode();
-            if(statusCode.value() >= 400){
-                // throw new RelayhookException(response.getBody());
-            }
             // Cast to ObjectNode for mutability
             return objectMapper.readTree(jsonResponse);
-
         } catch (Exception e) {
-            if (!ignoreError) {
-                throw new RuntimeException("Unexpected error: " + e.getMessage(), e);
-            }
             return objectMapper.createObjectNode();
         }
     }
@@ -123,6 +118,7 @@ public class RelayhookClient implements RelayhookAbs {
         requestBuild.put("workflowNodeExecutionId",null);
         requestBuild.put("workflowExecutionId",null);
         requestBuild.put("workflowId", null);
+        NodeErrorLogger.logError(requestBuild);
         return sendRequest("POST", url, requestBuild, false);
     }
 

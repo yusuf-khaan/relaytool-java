@@ -61,6 +61,7 @@ public class WorkflowNodesDTO {
         private Long id;
         private String name;
         private Map<String,Object> defaultPayload;
+        private Map<String,Object> expected_request_json;
         private String provider;
         private String description;
         private String action;

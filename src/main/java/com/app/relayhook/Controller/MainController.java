@@ -1,7 +1,10 @@
 package com.app.relayhook.Controller;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.springframework.boot.autoconfigure.graphql.GraphQlProperties.Http;
 import org.springframework.data.domain.Page;
@@ -94,6 +97,12 @@ public class MainController {
             @PathVariable long id) {
         Long userId = (long) request.getAttribute("userId");
         return mainService.getWorkflowLifetimeAnalysis(id, userId);
+    }
+
+    @PostMapping("/validate-integrations")
+    public Object validateActiveIntegrations(HttpServletRequest request, @RequestBody Map<String,Set<String>> integrations) {
+        Long userId = (long) request.getAttribute("userId");
+        return mainService.validateActiveIntegrations(userId, integrations.getOrDefault("integrations", new HashSet<>()));
     }
 
     @GetMapping("/get-active-integrations")

@@ -782,4 +782,16 @@ public class MainService {
         return workflowRepository.findByIdAndUser_Id(workflowId, userId);
     }
 
+    public Object validateActiveIntegrations(long userId, Set<String> integrationSlugs) {
+        List<String> activeIntegrationSlugs = userIntegrationsCredentialsRepository.findSlugsByUserId(userId);
+        Set<String> activeIntegrationSlugSet = new HashSet<>(activeIntegrationSlugs);
+        List<String> invalidIntegrations = integrationSlugs.stream()
+                .filter(slug -> !activeIntegrationSlugSet.contains(slug))
+                .toList();
+        List<String> validIntegrations = integrationSlugs.stream()
+                .filter(activeIntegrationSlugSet::contains)
+                .toList();
+        return Map.of("invalidIntegrations", invalidIntegrations, "validIntegrations", validIntegrations);
+    }
+
 }
