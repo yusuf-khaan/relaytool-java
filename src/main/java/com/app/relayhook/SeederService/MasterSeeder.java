@@ -1414,6 +1414,97 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
+                integrations.add(new SystemIntegrations(null, "redis", true,
+                                "https://www.google.com/s2/favicons?domain=redis.io&sz=256",
+                                Arrays.asList("database", "cache"), Map.of("host", "", "port", "", "password", ""),
+                                "Redis integration for API requests.", "ApiKey", null, null, "redis", null, null,
+                                null));
+
+                integrations.add(new SystemIntegrations(null, "mongodb", true,
+                                "https://www.google.com/s2/favicons?domain=mongodb.com&sz=256",
+                                Arrays.asList("database"), Map.of("connection_uri", ""),
+                                "MongoDB integration for API requests.", "ApiKey", null, null, "mongodb", null, null,
+                                null));
+
+                integrations.add(new SystemIntegrations(null, "influxdb", true,
+                                "https://www.google.com/s2/favicons?domain=influxdata.com&sz=256",
+                                Arrays.asList("database", "time-series"),
+                                Map.of("base_url", "", "token", "", "org", "", "bucket", ""),
+                                "InfluxDB integration for API requests.", "ApiKey", null, null, "influxdb", null, null,
+                                null));
+
+                integrations.add(new SystemIntegrations(null, "elasticsearch", true,
+                                "https://www.google.com/s2/favicons?domain=elastic.co&sz=256",
+                                Arrays.asList("search", "database"), Map.of("base_url", "", "api_key", ""),
+                                "Elasticsearch integration for API requests.", "ApiKey", null, null, "elasticsearch",
+                                null, null, null));
+
+                integrations.add(new SystemIntegrations(null, "meilisearch", true,
+                                "https://www.google.com/s2/favicons?domain=meilisearch.com&sz=256",
+                                Arrays.asList("search"), Map.of("base_url", "", "api_key", ""),
+                                "Meilisearch integration for API requests.", "ApiKey", null, null, "meilisearch", null,
+                                null, null));
+
+                integrations.add(new SystemIntegrations(null, "qdrant", true,
+                                "https://www.google.com/s2/favicons?domain=qdrant.tech&sz=256",
+                                Arrays.asList("vector-db", "search"), Map.of("base_url", "", "api_key", ""),
+                                "Qdrant integration for API requests.", "ApiKey", null, null, "qdrant", null, null,
+                                null));
+
+                integrations.add(new SystemIntegrations(null, "weaviate", true,
+                                "https://www.google.com/s2/favicons?domain=weaviate.io&sz=256",
+                                Arrays.asList("vector-db", "search"), Map.of("base_url", "", "api_key", ""),
+                                "Weaviate integration for API requests.", "ApiKey", null, null, "weaviate", null, null,
+                                null));
+
+                integrations.add(new SystemIntegrations(null, "pinecone", true,
+                                "https://www.google.com/s2/favicons?domain=pinecone.io&sz=256",
+                                Arrays.asList("vector-db", "search"), Map.of("api_key", "", "environment", ""),
+                                "Pinecone integration for API requests.", "ApiKey", null, null, "pinecone", null, null,
+                                null));
+
+                integrations.add(new SystemIntegrations(null, "mistralai", true,
+                                "https://www.google.com/s2/favicons?domain=mistral.ai&sz=256",
+                                Arrays.asList("ai", "llm"), Map.of("api_key", ""),
+                                "Mistral AI integration for API requests.", "ApiKey", null, "https://api.mistral.ai/v1",
+                                "mistralai", null, null, null));
+
+                integrations.add(new SystemIntegrations(null, "togetherai", true,
+                                "https://www.google.com/s2/favicons?domain=together.ai&sz=256",
+                                Arrays.asList("ai", "llm"), Map.of("api_key", ""),
+                                "Together AI integration for API requests.", "ApiKey", null,
+                                "https://api.together.xyz/v1", "togetherai", null, null, null));
+
+                integrations.add(new SystemIntegrations(null, "stabilityai", true,
+                                "https://www.google.com/s2/favicons?domain=stability.ai&sz=256",
+                                Arrays.asList("ai", "image"), Map.of("api_key", ""),
+                                "Stability AI integration for API requests.", "ApiKey", null,
+                                "https://api.stability.ai", "stabilityai", null, null, null));
+
+                integrations.add(new SystemIntegrations(null, "elasticemail", true,
+                                "https://www.google.com/s2/favicons?domain=elasticemail.com&sz=256",
+                                Arrays.asList("email", "transactional"), Map.of("api_key", ""),
+                                "Elastic Email integration for API requests.", "ApiKey", null,
+                                "https://api.elasticemail.com/v4", "elasticemail", null, null, null));
+
+                integrations.add(new SystemIntegrations(null, "smtp2go", true,
+                                "https://www.google.com/s2/favicons?domain=smtp2go.com&sz=256",
+                                Arrays.asList("email", "transactional"), Map.of("api_key", ""),
+                                "SMTP2GO integration for API requests.", "ApiKey", null, "https://api.smtp2go.com/v3",
+                                "smtp2go", null, null, null));
+
+                integrations.add(new SystemIntegrations(null, "messagebird", true,
+                                "https://www.google.com/s2/favicons?domain=messagebird.com&sz=256",
+                                Arrays.asList("messaging", "sms"), Map.of("api_key", ""),
+                                "MessageBird integration for API requests.", "ApiKey", null,
+                                "https://rest.messagebird.com", "messagebird", null, null, null));
+
+                integrations.add(new SystemIntegrations(null, "sentry", true,
+                                "https://www.google.com/s2/favicons?domain=sentry.io&sz=256",
+                                Arrays.asList("monitoring", "errors"), Map.of("dsn", ""),
+                                "Sentry integration for API requests.", "ApiKey", null, null, "sentry", null, null,
+                                null));
+
                 for (SystemIntegrations integration : integrations) {
                         systemIntegrationsRepository.save(integration);
                 }
