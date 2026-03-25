@@ -499,7 +499,7 @@ public class MainService {
                 });
         Users user = usersRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "UNAUTHORIZED"));
-        return relayhook.executeAutomationRequest(requestBody, action, provider, schemaData, user.getRelaytoken());
+        return relayhook.executeAutomationRequest(requestBody, action, provider, schemaData, user.getRelaytoken(), user.getId());
     }
 
     public Workflow editWorkflowDetails(WorkflowDataWriteDTO map, Long id, Long userId) {

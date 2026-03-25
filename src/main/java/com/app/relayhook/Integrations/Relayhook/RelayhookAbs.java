@@ -12,7 +12,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 public interface RelayhookAbs {
 
     abstract public JsonNode getProvidersMetaData(List<String> providersList);
-    abstract public JsonNode executeAutomationRequest(JsonNode map, String action, String provider, List<SchemaData> schemaData, String relaytoken, WorkflowNodeExecution workflowNodeExecution);
-    abstract public JsonNode executeAutomationRequest(JsonNode map, String action, String provider, List<SchemaData> schemaData, String relaytoken);
+    abstract public JsonNode executeAutomationRequest(JsonNode map, String action, String provider, List<SchemaData> schemaData, String relaytoken, WorkflowNodeExecution workflowNodeExecution, Long userId);
+    abstract public JsonNode executeAutomationRequest(JsonNode map, String action, String provider, List<SchemaData> schemaData, String relaytoken, Long userId);
 
 }

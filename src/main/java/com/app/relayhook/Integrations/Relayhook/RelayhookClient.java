@@ -97,7 +97,7 @@ public class RelayhookClient implements RelayhookAbs {
         return sendRequest("POST", "/api/integration/get-provider-metadata", Map.of("provider", providersList), false);
     }
 
-    public JsonNode executeAutomationRequest(JsonNode request, String action, String provider, List<SchemaData> schemaData, String relaytoken, WorkflowNodeExecution workflowNodeExecution) {
+    public JsonNode executeAutomationRequest(JsonNode request, String action, String provider, List<SchemaData> schemaData, String relaytoken, WorkflowNodeExecution workflowNodeExecution, Long userId) {
         String url = buildUrlForExecutions(provider, action);
         Map<String,Object> requestBuild = new HashMap<>();
         requestBuild.put("data", request);
@@ -109,7 +109,7 @@ public class RelayhookClient implements RelayhookAbs {
         return sendRequest("POST", url, requestBuild, false);
     }
 
-    public JsonNode executeAutomationRequest(JsonNode request, String action, String provider, List<SchemaData> schemaData, String relaytoken) {
+    public JsonNode executeAutomationRequest(JsonNode request, String action, String provider, List<SchemaData> schemaData, String relaytoken, Long userId) {
         String url = buildUrlForExecutions(provider, action);
         Map<String,Object> requestBuild = new HashMap<>();
         requestBuild.put("data", request);
