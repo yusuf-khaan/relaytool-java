@@ -46,6 +46,11 @@ public class UserController {
         return userService.createUser(userDTO, response);
     }
 
+    @GetMapping("/approve-registration")
+    public Map<String, String> approveRegistration(@RequestParam String token) {
+        return userService.approveRegistration(token);
+    }
+
     @PostMapping("/login")
     public Map<String, String> loginUser(HttpServletRequest request, HttpServletResponse response,
             @RequestBody Map<String, String> loginDTO) {

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Approve Registration</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f7f7f7; padding: 20px;">
+    <div style="max-width: 600px; margin: auto; background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        <h2 style="color: #111111;">New Registration Pending Approval</h2>
+        <p>A new user has requested access to Relayhook.</p>
+        <p><strong>Email:</strong> <span th:text="${email}">user@example.com</span></p>
+        <p><strong>Requested At:</strong> <span th:text="${requestedAt}">25-03-2026 10:30</span></p>
+        <p>This approval link expires in <strong th:text="${expiryHours}">24</strong> hours.</p>
+        <a th:href="${approvalUrl}"
+           style="display: inline-block; padding: 10px 20px; background-color: #111111; color: white; text-decoration: none; border-radius: 5px;">
+            Approve Registration
+        </a>
+        <p style="margin-top: 20px;">The user account will only be created after you open this approval link.</p>
+        <p style="margin-top: 20px; color: #888;">Team Relayhook</p>
+    </div>
+</body>
+</html>

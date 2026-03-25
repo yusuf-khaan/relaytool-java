@@ -35,6 +35,7 @@ public class JwtUtil {
     private final SecretKey secretKeyTwo;
     private static final long EXPIRATION_MILLIS = 1000L * 60 * 60 * 24 * 7; // 7 days
     private static final long PASSWORD_RESET_EXPIRATION_MILLIS = 1000L * 60 * 60 * 5; // 5 hours
+    private static final long REGISTRATION_APPROVAL_EXPIRATION_MILLIS = 1000L * 60 * 60 * 24; // 24 hours
 
     @Autowired
     private final BlackListedJwtRepository blackListedJWTRepository;
@@ -154,6 +155,25 @@ public class JwtUtil {
     }
 
     public Claims parsePasswordResetConfirmationToken(String token) {
+        return Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
+    public String generateRegistrationApprovalToken(String email, String passwordHash) {
+        return Jwts.builder()
+                .subject(email)
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + REGISTRATION_APPROVAL_EXPIRATION_MILLIS))
+                .claim("passwordHash", passwordHash)
+                .claim("type", "REGISTRATION_APPROVAL")
+                .signWith(secretKey)
+                .compact();
+    }
+
+    public Claims parseRegistrationApprovalToken(String token) {
         return Jwts.parser()
                 .verifyWith(secretKey)
                 .build()
