@@ -364,14 +364,14 @@ public class MainService {
                 + "?decision=publish";
         String notPublishUrl = workflowReviewBaseUrl + "/api/v1/review-workflow-action/" + savedWorkflow.getId()
                 + "?decision=not_publish";
-        Map<String, Object> mailPayload = Map.of(
-                "requestId", savedWorkflow.getId(),
-                "name", savedWorkflow.getName(),
-                "email", savedWorkflow.getUser().getEmail(),
-                "description", savedWorkflow.getDescription(),
-                "status", savedWorkflow.getPublishingStatus(),
-                "publishUrl", publishUrl,
-                "notPublishUrl", notPublishUrl);
+        Map<String, Object> mailPayload = new HashMap<>();
+        mailPayload.put("requestId", savedWorkflow.getId());
+        mailPayload.put("name", savedWorkflow.getName());
+        mailPayload.put("email", savedWorkflow.getUser() != null ? savedWorkflow.getUser().getEmail() : null);
+        mailPayload.put("description", savedWorkflow.getDescription());
+        mailPayload.put("status", savedWorkflow.getPublishingStatus());
+        mailPayload.put("publishUrl", publishUrl);
+        mailPayload.put("notPublishUrl", notPublishUrl);
         mailAbs.sendTemplateMail(
                 new String[] { "thekhanyusuf096@gmail.com" },
                 "Workflow Request Moved To Under Review",
