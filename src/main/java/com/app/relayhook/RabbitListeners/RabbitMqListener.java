@@ -230,7 +230,9 @@ public class RabbitMqListener {
 
     private JsonNode executeNode(WorkflowNodes workflowNode, JsonNode inputData,
             List<SchemaData> schemaData, String action, String provider, String relaytoken, WorkflowNodeExecution workflowNodeExecution) {
-        JsonNode json = relayhookAbs.executeAutomationRequest(inputData, action, provider, schemaData, relaytoken, workflowNodeExecution);
+        Long userId = workflowNodeExecution.getWorkflowExecution().getWorkflow().getUser().getId();
+        JsonNode json = relayhookAbs.executeAutomationRequest(inputData, action, provider, schemaData, relaytoken,
+                workflowNodeExecution, userId);
         return json;
     }
 
