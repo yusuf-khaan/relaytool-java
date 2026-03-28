@@ -12,6 +12,7 @@ public record IntegrationsDTO(
     String image,
     List<String> category,
     Map<String, Object> integrationDetailObject,
+    Map<String,Object> credentialRequiredForActions,
     String slug,
     Boolean status
 ) {}

@@ -38,7 +38,7 @@ public class MasterSeeder implements CommandLineRunner {
                 systemIntegrationsRepository.deleteAll();
                 List<SystemIntegrations> integrations = new ArrayList<>();
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "gmail",
                                 true,
@@ -60,7 +60,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                // integrations.add(new SystemIntegrations(
+                // integrations.add(systemIntegration(
                 // null,
                 // "pdfparser",
                 // true,
@@ -78,7 +78,7 @@ public class MasterSeeder implements CommandLineRunner {
                 // null,
                 // null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "apollo",
                                 true,
@@ -95,7 +95,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "twilio",
                                 true,
@@ -113,7 +113,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "postgres",
                                 true,
@@ -135,7 +135,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "openai",
                                 true,
@@ -152,7 +152,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "gemini",
                                 true,
@@ -169,7 +169,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "telegram",
                                 true,
@@ -188,7 +188,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "x",
                                 true,
@@ -209,7 +209,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "Sandbox (JS Compiler)",
                                 true,
@@ -226,7 +226,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "sheets",
                                 true,
@@ -248,7 +248,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "drive",
                                 true,
@@ -270,7 +270,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "anthropic",
                                 true,
@@ -288,7 +288,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "sendgrid",
                                 true,
@@ -306,7 +306,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "mailgun",
                                 true,
@@ -325,7 +325,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "googlemaps",
                                 true,
@@ -342,7 +342,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "mapbox",
                                 true,
@@ -359,7 +359,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "awss3",
                                 true,
@@ -380,7 +380,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "googlecloudstorage",
                                 true,
@@ -401,7 +401,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "github",
                                 true,
@@ -418,7 +418,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "mixpanel",
                                 true,
@@ -435,7 +435,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "sendgrid",
                                 true,
@@ -453,7 +453,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "mailgun",
                                 true,
@@ -472,7 +472,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "googlemaps",
                                 true,
@@ -488,7 +488,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "mapbox",
                                 true,
@@ -504,7 +504,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "awss3",
                                 true,
@@ -525,7 +525,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "googlecloudstorage",
                                 true,
@@ -546,7 +546,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "github",
                                 true,
@@ -562,7 +562,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "mixpanel",
                                 true,
@@ -578,7 +578,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "cloudflare",
                                 true,
@@ -596,7 +596,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "hubspot",
                                 true,
@@ -614,7 +614,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "intercom",
                                 true,
@@ -632,7 +632,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "shopify",
                                 true,
@@ -651,7 +651,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "microsoftgraph",
                                 true,
@@ -669,7 +669,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "googleworkspace",
                                 true,
@@ -687,7 +687,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "oraclecloud",
                                 true,
@@ -706,7 +706,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "servicenow",
                                 true,
@@ -725,7 +725,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "snowflake",
                                 true,
@@ -746,7 +746,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "zendesk",
                                 true,
@@ -765,7 +765,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "salesforce",
                                 true,
@@ -784,7 +784,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "cloudflare",
                                 true,
@@ -802,7 +802,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "jira",
                                 true,
@@ -822,7 +822,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "discord",
                                 true,
@@ -840,7 +840,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null));
 
                 // 🔥 OAUTH_REQUIRED
-                // integrations.add(new SystemIntegrations(
+                // integrations.add(systemIntegration(
                 // null,
                 // "slack",
                 // true,
@@ -857,7 +857,7 @@ public class MasterSeeder implements CommandLineRunner {
                 // null));
 
                 // 🟡 OAUTH_RECOMMENDED (Commented until OAuth implemented)
-                // integrations.add(new SystemIntegrations(
+                // integrations.add(systemIntegration(
                 // null,
                 // "notion",
                 // true,
@@ -874,7 +874,7 @@ public class MasterSeeder implements CommandLineRunner {
                 // null));
 
                 // 🔑 API_KEY_OK (Active)
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "airtable",
                                 true,
@@ -891,7 +891,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null));
 
                 // 🔥 OAUTH_REQUIRED
-                // integrations.add(new SystemIntegrations(
+                // integrations.add(systemIntegration(
                 // null,
                 // "asana",
                 // true,
@@ -908,7 +908,7 @@ public class MasterSeeder implements CommandLineRunner {
                 // null));
 
                 // 🟡 OAUTH_RECOMMENDED
-                // integrations.add(new SystemIntegrations(
+                // integrations.add(systemIntegration(
                 // null,
                 // "linear",
                 // true,
@@ -925,7 +925,7 @@ public class MasterSeeder implements CommandLineRunner {
                 // null));
 
                 // 🔥 OAUTH_REQUIRED (OAuth 1.0)
-                // integrations.add(new SystemIntegrations(
+                // integrations.add(systemIntegration(
                 // null,
                 // "trello",
                 // true,
@@ -942,7 +942,7 @@ public class MasterSeeder implements CommandLineRunner {
                 // null));
 
                 // 🔑 API_KEY_OK (Active)
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "clickup",
                                 true,
@@ -959,7 +959,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null));
 
                 // 🟡 OAUTH_RECOMMENDED
-                // integrations.add(new SystemIntegrations(
+                // integrations.add(systemIntegration(
                 // null,
                 // "monday",
                 // true,
@@ -976,7 +976,7 @@ public class MasterSeeder implements CommandLineRunner {
                 // null));
 
                 // 🟡 OAUTH_RECOMMENDED
-                // integrations.add(new SystemIntegrations(
+                // integrations.add(systemIntegration(
                 // null,
                 // "freshdesk",
                 // true,
@@ -993,7 +993,7 @@ public class MasterSeeder implements CommandLineRunner {
                 // null));
 
                 // 🟡 OAUTH_RECOMMENDED
-                // integrations.add(new SystemIntegrations(
+                // integrations.add(systemIntegration(
                 // null,
                 // "pipedrive",
                 // true,
@@ -1010,7 +1010,7 @@ public class MasterSeeder implements CommandLineRunner {
                 // null));
 
                 // 🔑 API_KEY_OK (Active)
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "brevo",
                                 true,
@@ -1027,7 +1027,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null));
 
                 // 🔑 API_KEY_OK (Active)
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "resend",
                                 true,
@@ -1044,7 +1044,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null));
 
                 // 🔑 API_KEY_OK (Active)
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "hunter",
                                 true,
@@ -1061,7 +1061,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null));
 
                 // 🔑 API_KEY_OK (Active)
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "serpapi",
                                 true,
@@ -1078,7 +1078,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null));
 
                 // 🔑 API_KEY_OK (Active)
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "algolia",
                                 true,
@@ -1094,7 +1094,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "postmark",
                                 true,
@@ -1110,7 +1110,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "mailjet",
                                 true,
@@ -1126,7 +1126,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "plivo",
                                 true,
@@ -1142,7 +1142,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "razorpay",
                                 true,
@@ -1158,7 +1158,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "stripe",
                                 true,
@@ -1174,7 +1174,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "cohere",
                                 true,
@@ -1190,7 +1190,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "replicate",
                                 true,
@@ -1206,7 +1206,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "assemblyai",
                                 true,
@@ -1222,7 +1222,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "deepgram",
                                 true,
@@ -1238,7 +1238,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "plausible",
                                 true,
@@ -1254,7 +1254,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "amplitude",
                                 true,
@@ -1270,7 +1270,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "clearbit",
                                 true,
@@ -1286,7 +1286,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "abstractapi",
                                 true,
@@ -1302,7 +1302,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "ipinfo",
                                 true,
@@ -1318,7 +1318,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "digitalocean",
                                 true,
@@ -1334,7 +1334,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "vercel",
                                 true,
@@ -1350,7 +1350,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "railway",
                                 true,
@@ -1366,7 +1366,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "supabase",
                                 true,
@@ -1382,7 +1382,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "convertkit",
                                 true,
@@ -1398,7 +1398,7 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(
+                integrations.add(systemIntegration(
                                 null,
                                 "mailerlite",
                                 true,
@@ -1414,95 +1414,122 @@ public class MasterSeeder implements CommandLineRunner {
                                 null,
                                 null));
 
-                integrations.add(new SystemIntegrations(null, "redis", true,
+                integrations.add(systemIntegration(null, "redis", true,
                                 "https://www.google.com/s2/favicons?domain=redis.io&sz=256",
                                 Arrays.asList("database", "cache"), Map.of("host", "", "port", "", "password", ""),
                                 "Redis integration for API requests.", "ApiKey", null, null, "redis", null, null,
                                 null));
 
-                integrations.add(new SystemIntegrations(null, "mongodb", true,
+                integrations.add(systemIntegration(null, "mongodb", true,
                                 "https://www.google.com/s2/favicons?domain=mongodb.com&sz=256",
                                 Arrays.asList("database"), Map.of("connection_uri", ""),
                                 "MongoDB integration for API requests.", "ApiKey", null, null, "mongodb", null, null,
                                 null));
 
-                integrations.add(new SystemIntegrations(null, "influxdb", true,
+                integrations.add(systemIntegration(null, "influxdb", true,
                                 "https://www.google.com/s2/favicons?domain=influxdata.com&sz=256",
                                 Arrays.asList("database", "time-series"),
                                 Map.of("base_url", "", "token", "", "org", "", "bucket", ""),
                                 "InfluxDB integration for API requests.", "ApiKey", null, null, "influxdb", null, null,
                                 null));
 
-                integrations.add(new SystemIntegrations(null, "elasticsearch", true,
+                integrations.add(systemIntegration(null, "elasticsearch", true,
                                 "https://www.google.com/s2/favicons?domain=elastic.co&sz=256",
                                 Arrays.asList("search", "database"), Map.of("base_url", "", "api_key", ""),
                                 "Elasticsearch integration for API requests.", "ApiKey", null, null, "elasticsearch",
                                 null, null, null));
 
-                integrations.add(new SystemIntegrations(null, "meilisearch", true,
+                integrations.add(systemIntegration(null, "meilisearch", true,
                                 "https://www.google.com/s2/favicons?domain=meilisearch.com&sz=256",
                                 Arrays.asList("search"), Map.of("base_url", "", "api_key", ""),
                                 "Meilisearch integration for API requests.", "ApiKey", null, null, "meilisearch", null,
                                 null, null));
 
-                integrations.add(new SystemIntegrations(null, "qdrant", true,
+                integrations.add(systemIntegration(null, "qdrant", true,
                                 "https://www.google.com/s2/favicons?domain=qdrant.tech&sz=256",
                                 Arrays.asList("vector-db", "search"), Map.of("base_url", "", "api_key", ""),
                                 "Qdrant integration for API requests.", "ApiKey", null, null, "qdrant", null, null,
                                 null));
 
-                integrations.add(new SystemIntegrations(null, "weaviate", true,
+                integrations.add(systemIntegration(null, "weaviate", true,
                                 "https://www.google.com/s2/favicons?domain=weaviate.io&sz=256",
                                 Arrays.asList("vector-db", "search"), Map.of("base_url", "", "api_key", ""),
                                 "Weaviate integration for API requests.", "ApiKey", null, null, "weaviate", null, null,
                                 null));
 
-                integrations.add(new SystemIntegrations(null, "pinecone", true,
+                integrations.add(systemIntegration(null, "pinecone", true,
                                 "https://www.google.com/s2/favicons?domain=pinecone.io&sz=256",
                                 Arrays.asList("vector-db", "search"), Map.of("api_key", "", "environment", ""),
                                 "Pinecone integration for API requests.", "ApiKey", null, null, "pinecone", null, null,
                                 null));
 
-                integrations.add(new SystemIntegrations(null, "mistralai", true,
+                integrations.add(systemIntegration(null, "mistralai", true,
                                 "https://www.google.com/s2/favicons?domain=mistral.ai&sz=256",
                                 Arrays.asList("ai", "llm"), Map.of("api_key", ""),
                                 "Mistral AI integration for API requests.", "ApiKey", null, "https://api.mistral.ai/v1",
                                 "mistralai", null, null, null));
 
-                integrations.add(new SystemIntegrations(null, "togetherai", true,
+                integrations.add(systemIntegration(null, "togetherai", true,
                                 "https://www.google.com/s2/favicons?domain=together.ai&sz=256",
                                 Arrays.asList("ai", "llm"), Map.of("api_key", ""),
                                 "Together AI integration for API requests.", "ApiKey", null,
                                 "https://api.together.xyz/v1", "togetherai", null, null, null));
 
-                integrations.add(new SystemIntegrations(null, "stabilityai", true,
+                integrations.add(systemIntegration(null, "stabilityai", true,
                                 "https://www.google.com/s2/favicons?domain=stability.ai&sz=256",
                                 Arrays.asList("ai", "image"), Map.of("api_key", ""),
                                 "Stability AI integration for API requests.", "ApiKey", null,
                                 "https://api.stability.ai", "stabilityai", null, null, null));
 
-                integrations.add(new SystemIntegrations(null, "elasticemail", true,
+                integrations.add(systemIntegration(null, "elasticemail", true,
                                 "https://www.google.com/s2/favicons?domain=elasticemail.com&sz=256",
                                 Arrays.asList("email", "transactional"), Map.of("api_key", ""),
                                 "Elastic Email integration for API requests.", "ApiKey", null,
                                 "https://api.elasticemail.com/v4", "elasticemail", null, null, null));
 
-                integrations.add(new SystemIntegrations(null, "smtp2go", true,
+                integrations.add(systemIntegration(null, "smtp2go", true,
                                 "https://www.google.com/s2/favicons?domain=smtp2go.com&sz=256",
                                 Arrays.asList("email", "transactional"), Map.of("api_key", ""),
                                 "SMTP2GO integration for API requests.", "ApiKey", null, "https://api.smtp2go.com/v3",
                                 "smtp2go", null, null, null));
 
-                integrations.add(new SystemIntegrations(null, "messagebird", true,
+                integrations.add(systemIntegration(null, "messagebird", true,
                                 "https://www.google.com/s2/favicons?domain=messagebird.com&sz=256",
                                 Arrays.asList("messaging", "sms"), Map.of("api_key", ""),
                                 "MessageBird integration for API requests.", "ApiKey", null,
                                 "https://rest.messagebird.com", "messagebird", null, null, null));
 
-                integrations.add(new SystemIntegrations(null, "sentry", true,
+                integrations.add(systemIntegration(null, "sentry", true,
                                 "https://www.google.com/s2/favicons?domain=sentry.io&sz=256",
                                 Arrays.asList("monitoring", "errors"), Map.of("dsn", ""),
                                 "Sentry integration for API requests.", "ApiKey", null, null, "sentry", null, null,
+                                null));
+
+                integrations.add(systemIntegration(
+                                null,
+                                "hostinger",
+                                true,
+                                "https://cdn.simpleicons.org/hostinger",
+                                Arrays.asList("email", "smtp", "imap"),
+                                Map.ofEntries(
+                                                Map.entry("username", ""),
+                                                Map.entry("password", ""),
+                                                Map.entry("from_email", ""),
+                                                Map.entry("mailbox", ""),
+                                                Map.entry("smtp_host", ""),
+                                                Map.entry("smtp_port", ""),
+                                                Map.entry("smtp_secure", ""),
+                                                Map.entry("imap_host", ""),
+                                                Map.entry("imap_port", ""),
+                                                Map.entry("imap_secure", ""),
+                                                Map.entry("reject_unauthorized", "")),
+                                "Hostinger email integration for sending emails and fetching mailbox messages.",
+                                "BasicAuth",
+                                "v1",
+                                null,
+                                "hostinger",
+                                null,
+                                null,
                                 null));
 
                 for (SystemIntegrations integration : integrations) {
@@ -1515,7 +1542,406 @@ public class MasterSeeder implements CommandLineRunner {
                 System.out.println(">>> Duplicates Removed <<<");
                 System.exit(0);
         }
+        
+        private SystemIntegrations systemIntegration(
+                        Long id,
+                        String name,
+                        Boolean active,
+                        String image,
+                        List<String> category,
+                        Map<String, Object> authPayload,
+                        String description,
+                        String authType,
+                        String apiVersion,
+                        String baseUrl,
+                        String provider,
+                        String callbackUrl,
+                        java.time.LocalDateTime createdAt,
+                        java.time.LocalDateTime updatedAt) {
+                return new SystemIntegrations(
+                                id,
+                                name,
+                                active,
+                                image,
+                                category,
+                                authPayload,
+                                buildCredentialsForAction(provider),
+                                description,
+                                authType,
+                                apiVersion,
+                                baseUrl,
+                                provider,
+                                callbackUrl,
+                                createdAt,
+                                updatedAt);
+        }
 
+        private Map<String, Object> buildCredentialsForAction(String provider) {
+                switch (provider) {
+                        case "gmail":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send An Email", Arrays.asList("access_token", "refresh_token", "token_type", "expiry_date")),
+                                                Map.entry("Fetch List Of Emails", Arrays.asList("access_token", "refresh_token", "token_type", "expiry_date")));
+                        case "apollo":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Search For Leads/contacts In Apollo.io", Arrays.asList("api_key")),
+                                                Map.entry("Enrich A Contact With More Data", Arrays.asList("api_key")),
+                                                Map.entry("Search For Companies/organizations", Arrays.asList("api_key")),
+                                                Map.entry("Add A Contact To A Sequence For Outreach", Arrays.asList("api_key")),
+                                                Map.entry("Create A New Contact", Arrays.asList("api_key")),
+                                                Map.entry("Bulk Create Contacts", Arrays.asList("api_key")),
+                                                Map.entry("Search Accounts", Arrays.asList("api_key")),
+                                                Map.entry("Match A Person", Arrays.asList("api_key")),
+                                                Map.entry("Search People Across Datasets", Arrays.asList("api_key")),
+                                                Map.entry("Sync Apollo Report", Arrays.asList("api_key")),
+                                                Map.entry("Create Custom Field", Arrays.asList("api_key")));
+                        case "twilio":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send An SMS", Arrays.asList("accountSid", "authToken")),
+                                                Map.entry("Make A Call Using Twilio", Arrays.asList("accountSid", "authToken")),
+                                                Map.entry("Get Details Of A Message", Arrays.asList("accountSid", "authToken")),
+                                                Map.entry("List Messages", Arrays.asList("accountSid", "authToken")));
+                        case "postgres":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Execute Raw SQL Query", Arrays.asList("host", "port", "database", "username", "password")),
+                                                Map.entry("Insert A Row Into Postgres Table", Arrays.asList("host", "port", "database", "username", "password")),
+                                                Map.entry("Fetch Rows", Arrays.asList("host", "port", "database", "username", "password")));
+                        case "openai":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Generate Text Response", Arrays.asList("api_key")),
+                                                Map.entry("Send Both Text And An Image URL To A Multimodal Openai Model", Arrays.asList("api_key")));
+                        case "gemini":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Generate Text Response", Arrays.asList("api_key")),
+                                                Map.entry("Generate Response From Text And Image", Arrays.asList("api_key")));
+                        case "telegram":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Text Message", Arrays.asList("bot_token")),
+                                                Map.entry("Fetch Updates Received", Arrays.asList("bot_token")),
+                                                Map.entry("Get Bot Profile Information", Arrays.asList("bot_token")),
+                                                Map.entry("Get Chat Details", Arrays.asList("bot_token")),
+                                                Map.entry("Send Photo To A Chat", Arrays.asList("bot_token")),
+                                                Map.entry("Send Document To A Chat", Arrays.asList("bot_token")));
+                        case "x":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Post A Tweet", Arrays.asList("consumerKey", "consumerSecret", "accessToken", "accessTokenSecret")),
+                                                Map.entry("Post A Tweet With Media", Arrays.asList("consumerKey", "consumerSecret", "accessToken", "accessTokenSecret")),
+                                                Map.entry("Delete A Tweet", Arrays.asList("consumerKey", "consumerSecret", "accessToken", "accessTokenSecret")),
+                                                Map.entry("Fetch Tweet Details", Arrays.asList("consumerKey", "consumerSecret", "accessToken", "accessTokenSecret")),
+                                                Map.entry("Send Direct Message", Arrays.asList("consumerKey", "consumerSecret", "accessToken", "accessTokenSecret")),
+                                                Map.entry("Fetch Direct Messages", Arrays.asList("consumerKey", "consumerSecret", "accessToken", "accessTokenSecret")),
+                                                Map.entry("Fetch User", Arrays.asList("consumerKey", "consumerSecret", "accessToken", "accessTokenSecret")),
+                                                Map.entry("Fetch Authenticated Profile", Arrays.asList("consumerKey", "consumerSecret", "accessToken", "accessTokenSecret")));
+                        case "sandbox":
+                                return null;
+                        case "sheets":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Create A New Google Sheet", Arrays.asList("access_token", "refresh_token", "token_type", "expiry_date")),
+                                                Map.entry("Read Values", Arrays.asList("access_token", "refresh_token", "token_type", "expiry_date")),
+                                                Map.entry("Append Rows Into A Google Sheet Range", Arrays.asList("access_token", "refresh_token", "token_type", "expiry_date")),
+                                                Map.entry("Overwrite Values In A Google Sheet Range", Arrays.asList("access_token", "refresh_token", "token_type", "expiry_date")));
+                        case "drive":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Files", Arrays.asList("access_token", "refresh_token", "token_type", "expiry_date")),
+                                                Map.entry("Create A Folder", Arrays.asList("access_token", "refresh_token", "token_type", "expiry_date")),
+                                                Map.entry("Upload A Text File To Google Drive", Arrays.asList("access_token", "refresh_token", "token_type", "expiry_date")));
+                        case "anthropic":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Generate Model Response", Arrays.asList("api_key")));
+                        case "sendgrid":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Transactional Email", Arrays.asList("api_key")));
+                        case "mailgun":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Email", Arrays.asList("api_key", "domain")));
+                        case "googlemaps":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Convert Address To Latitude/longitude Using Google Maps Geocoding", Arrays.asList("api_key")),
+                                                Map.entry("Convert Latitude/longitude To Address Using Google Maps Geocoding", Arrays.asList("api_key")));
+                        case "mapbox":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Forward Geocode Addresses Via Mapbox", Arrays.asList("access_token")),
+                                                Map.entry("Reverse Geocode Coordinates", Arrays.asList("access_token")));
+                        case "awss3":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Objects", Arrays.asList("access_key_id", "secret_access_key", "region")),
+                                                Map.entry("Upload An Object To AWS S3", Arrays.asList("access_key_id", "secret_access_key", "region")),
+                                                Map.entry("Download An Object", Arrays.asList("access_key_id", "secret_access_key", "region")),
+                                                Map.entry("Delete An Object", Arrays.asList("access_key_id", "secret_access_key", "region")));
+                        case "googlecloudstorage":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Objects", Arrays.asList("bucket", "service_account_json")),
+                                                Map.entry("Upload Object To Google Cloud Storage Bucket", Arrays.asList("bucket", "service_account_json")),
+                                                Map.entry("Download Object", Arrays.asList("bucket", "service_account_json")),
+                                                Map.entry("Delete Object", Arrays.asList("bucket", "service_account_json")));
+                        case "github":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Get Github Repository Details", Arrays.asList("token")),
+                                                Map.entry("List Issues", Arrays.asList("token")),
+                                                Map.entry("Create A New Issue", Arrays.asList("token")));
+                        case "mixpanel":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Track An Event", Arrays.asList("project_token")),
+                                                Map.entry("Create Or Update A Mixpanel User Profile", Arrays.asList("project_token")));
+                        case "cloudflare":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Cloudflare Zones", Arrays.asList("api_token")),
+                                                Map.entry("Purge Cloudflare CDN Cache", Arrays.asList("api_token", "zone_id")),
+                                                Map.entry("Create A DNS Record", Arrays.asList("api_token", "zone_id")));
+                        case "hubspot":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Get Hubspot Contact", Arrays.asList("access_token")),
+                                                Map.entry("Create Hubspot Contact", Arrays.asList("access_token")));
+                        case "intercom":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Intercom Contacts", Arrays.asList("access_token")),
+                                                Map.entry("Create Intercom Contact", Arrays.asList("access_token")));
+                        case "shopify":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Products", Arrays.asList("shop_domain", "access_token")),
+                                                Map.entry("Create A Product", Arrays.asList("shop_domain", "access_token")));
+                        case "microsoftgraph":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Get Microsoft Graph Profile", Arrays.asList("access_token")),
+                                                Map.entry("Send Email", Arrays.asList("access_token")));
+                        case "googleworkspace":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Google Workspace Users", Arrays.asList("access_token")),
+                                                Map.entry("Get Google Workspace User", Arrays.asList("access_token")));
+                        case "oraclecloud":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Oracle Cloud Object Storage Buckets", Arrays.asList("base_url", "token")),
+                                                Map.entry("Upload Object To Oracle Cloud Object Storage", Arrays.asList("base_url", "token")));
+                        case "servicenow":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Query Records", Arrays.asList("instance_url", "username", "password")),
+                                                Map.entry("Create A Servicenow Table Record", Arrays.asList("instance_url", "username", "password")));
+                        case "snowflake":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Execute SQL Query", Arrays.asList("account_identifier", "token", "warehouse", "database", "schema")));
+                        case "zendesk":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Zendesk Tickets", Arrays.asList("subdomain", "email", "api_token")),
+                                                Map.entry("Create Zendesk Ticket", Arrays.asList("subdomain", "email", "api_token")));
+                        case "salesforce":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Execute Salesforce SOQL Query", Arrays.asList("access_token", "instance_url")),
+                                                Map.entry("Create Salesforce Object Record", Arrays.asList("access_token", "instance_url")));
+                        case "jira":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Fetch Jira Projects", Arrays.asList("base_url", "email", "accessToken")),
+                                                Map.entry("Create A Jira Issue", Arrays.asList("base_url", "email", "accessToken")),
+                                                Map.entry("Search Jira Issues", Arrays.asList("base_url", "email", "accessToken")),
+                                                Map.entry("Add A Comment To A Jira Issue", Arrays.asList("base_url", "email", "accessToken")));
+                        case "discord":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send A Message To A Discord Channel", Arrays.asList("token")),
+                                                Map.entry("Send An Embed Message To A Discord Channel", Arrays.asList("token")),
+                                                Map.entry("Fetch Recent Messages", Arrays.asList("token")),
+                                                Map.entry("Add A Role To A Discord User", Arrays.asList("token")),
+                                                Map.entry("Remove A Role", Arrays.asList("token")));
+                        case "airtable":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Airtable Records", Arrays.asList("api_key")),
+                                                Map.entry("Create Airtable Record", Arrays.asList("api_key")));
+                        case "clickup":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List ClickUp Tasks", Arrays.asList("api_token")),
+                                                Map.entry("Create ClickUp Task", Arrays.asList("api_token")));
+                        case "brevo":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Brevo Email", Arrays.asList("api_key")),
+                                                Map.entry("Create Brevo Contact", Arrays.asList("api_key")));
+                        case "resend":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Resend Email", Arrays.asList("api_key")),
+                                                Map.entry("Create Resend Contact", Arrays.asList("api_key")));
+                        case "hunter":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Hunter Domain Search", Arrays.asList("api_key")),
+                                                Map.entry("Hunter Email Finder", Arrays.asList("api_key")));
+                        case "serpapi":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Search Google with SerpApi", Arrays.asList("api_key")),
+                                                Map.entry("Search News with SerpApi", Arrays.asList("api_key")));
+                        case "algolia":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Search Algolia Index", Arrays.asList("app_id", "api_key")),
+                                                Map.entry("Save Algolia Object", Arrays.asList("app_id", "api_key")));
+                        case "postmark":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Postmark Email", Arrays.asList("server_token")),
+                                                Map.entry("List Postmark Outbound", Arrays.asList("server_token")));
+                        case "mailjet":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Mailjet Email", Arrays.asList("api_key", "api_secret")),
+                                                Map.entry("List Mailjet Contacts", Arrays.asList("api_key", "api_secret")));
+                        case "plivo":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Plivo SMS", Arrays.asList("auth_id", "auth_token")),
+                                                Map.entry("List Plivo Messages", Arrays.asList("auth_id", "auth_token")));
+                        case "razorpay":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Create Razorpay Payment Link", Arrays.asList("key_id", "key_secret")),
+                                                Map.entry("List Razorpay Payments", Arrays.asList("key_id", "key_secret")));
+                        case "stripe":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Create Stripe Payment Link", Arrays.asList("api_key")),
+                                                Map.entry("List Stripe Customers", Arrays.asList("api_key")));
+                        case "cohere":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Generate Cohere Text", Arrays.asList("api_key")),
+                                                Map.entry("Embed Text with Cohere", Arrays.asList("api_key")));
+                        case "replicate":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Create Replicate Prediction", Arrays.asList("api_token")),
+                                                Map.entry("Get Replicate Prediction", Arrays.asList("api_token")));
+                        case "assemblyai":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Transcribe with AssemblyAI", Arrays.asList("api_key")),
+                                                Map.entry("Get AssemblyAI Transcript", Arrays.asList("api_key")));
+                        case "deepgram":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Transcribe with Deepgram", Arrays.asList("api_key")),
+                                                Map.entry("List Deepgram Projects", Arrays.asList("api_key")));
+                        case "plausible":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Get Plausible Stats", Arrays.asList("api_key")),
+                                                Map.entry("List Plausible Goals", Arrays.asList("api_key")));
+                        case "amplitude":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Track Amplitude Event", Arrays.asList("api_key")),
+                                                Map.entry("Identify Amplitude User", Arrays.asList("api_key")));
+                        case "clearbit":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Enrich Person with Clearbit", Arrays.asList("api_key")),
+                                                Map.entry("Enrich Company with Clearbit", Arrays.asList("api_key")));
+                        case "abstractapi":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Validate Email with AbstractAPI", Arrays.asList("api_key")),
+                                                Map.entry("Geolocate IP with AbstractAPI", Arrays.asList("api_key")));
+                        case "ipinfo":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Lookup IP with ipinfo", Arrays.asList("token")),
+                                                Map.entry("Lookup Own IP with ipinfo", Arrays.asList("token")));
+                        case "digitalocean":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List DigitalOcean Droplets", Arrays.asList("api_token")),
+                                                Map.entry("Create DigitalOcean Droplet", Arrays.asList("api_token")));
+                        case "vercel":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Vercel Projects", Arrays.asList("api_token")),
+                                                Map.entry("Create Vercel Project", Arrays.asList("api_token")));
+                        case "railway":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Railway Projects", Arrays.asList("api_token")),
+                                                Map.entry("List Railway Environments", Arrays.asList("api_token")));
+                        case "supabase":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Supabase Projects", Arrays.asList("api_key")),
+                                                Map.entry("Get Supabase Project", Arrays.asList("api_key")));
+                        case "convertkit":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Create ConvertKit Subscriber", Arrays.asList("api_key", "api_secret")),
+                                                Map.entry("List ConvertKit Forms", Arrays.asList("api_key", "api_secret")));
+                        case "mailerlite":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Create MailerLite Subscriber", Arrays.asList("api_key")),
+                                                Map.entry("List MailerLite Groups", Arrays.asList("api_key")));
+                        case "redis":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Get Key", Arrays.asList("host", "port", "password")),
+                                                Map.entry("Set Key", Arrays.asList("host", "port", "password")),
+                                                Map.entry("Delete Key", Arrays.asList("host", "port", "password")));
+                        case "mongodb":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Find Documents", Arrays.asList("connection_uri")),
+                                                Map.entry("Insert One Document", Arrays.asList("connection_uri")),
+                                                Map.entry("Update One Document", Arrays.asList("connection_uri")),
+                                                Map.entry("Delete One Document", Arrays.asList("connection_uri")));
+                        case "influxdb":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Write Data", Arrays.asList("base_url", "token")),
+                                                Map.entry("Query Data", Arrays.asList("base_url", "token")),
+                                                Map.entry("Health Check", Arrays.asList("base_url", "token")));
+                        case "elasticsearch":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Search Index", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Index Document", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Get Document", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Delete Document", Arrays.asList("base_url", "api_key")));
+                        case "meilisearch":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Search Index", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Add Documents", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Update Documents", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Delete Document", Arrays.asList("base_url", "api_key")));
+                        case "qdrant":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Collections", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Upsert Points", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Search Points", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Delete Points", Arrays.asList("base_url", "api_key")));
+                        case "weaviate":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("GraphQL Query", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Create Object", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Delete Object", Arrays.asList("base_url", "api_key")),
+                                                Map.entry("Batch Objects", Arrays.asList("base_url", "api_key")));
+                        case "pinecone":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Upsert Vectors", Arrays.asList("api_key", "environment")),
+                                                Map.entry("Query Vectors", Arrays.asList("api_key", "environment")),
+                                                Map.entry("Fetch Vectors", Arrays.asList("api_key", "environment")),
+                                                Map.entry("Delete Vectors", Arrays.asList("api_key", "environment")));
+                        case "mistralai":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Models", Arrays.asList("api_key")),
+                                                Map.entry("Chat Completion", Arrays.asList("api_key")),
+                                                Map.entry("Embeddings", Arrays.asList("api_key")));
+                        case "togetherai":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Chat Completion", Arrays.asList("api_key")),
+                                                Map.entry("Embeddings", Arrays.asList("api_key")),
+                                                Map.entry("Generate Image", Arrays.asList("api_key")));
+                        case "stabilityai":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Engines", Arrays.asList("api_key")),
+                                                Map.entry("Text To Image", Arrays.asList("api_key")));
+                        case "elasticemail":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Email", Arrays.asList("api_key")),
+                                                Map.entry("Add Contact", Arrays.asList("api_key")),
+                                                Map.entry("List Contacts", Arrays.asList("api_key")));
+                        case "smtp2go":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Email", Arrays.asList("api_key")),
+                                                Map.entry("Get Email Status", Arrays.asList("api_key")),
+                                                Map.entry("Get Email Stats", Arrays.asList("api_key")));
+                        case "messagebird":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send SMS", Arrays.asList("api_key")),
+                                                Map.entry("Lookup Number", Arrays.asList("api_key")));
+                        case "sentry":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("List Projects", Arrays.asList("base_url")),
+                                                Map.entry("List Issues", Arrays.asList("base_url")),
+                                                Map.entry("Send Event", Arrays.asList("dsn")));
+                        case "hostinger":
+                                return Map.<String, Object>ofEntries(
+                                                Map.entry("Send Hostinger Email", Arrays.asList("username", "password", "from_email", "smtp_host", "smtp_port")),
+                                                Map.entry("Fetch Hostinger Emails", Arrays.asList("username", "password", "imap_host", "imap_port")),
+                                                Map.entry("Get Email Body", Arrays.asList("username", "password", "imap_host", "imap_port")),
+                                                Map.entry("Delete Emails", Arrays.asList("username", "password", "imap_host", "imap_port")),
+                                                Map.entry("Create Mailbox Folder", Arrays.asList("username", "password", "imap_host", "imap_port")),
+                                                Map.entry("Search Emails", Arrays.asList("username", "password", "imap_host", "imap_port")),
+                                                Map.entry("Create Draft", Arrays.asList("username", "password", "from_email", "imap_host", "imap_port")),
+                                                Map.entry("Reply To Email", Arrays.asList("username", "password", "from_email", "smtp_host", "smtp_port", "imap_host", "imap_port")),
+                                                Map.entry("Get Thread Messages", Arrays.asList("username", "password", "imap_host", "imap_port")));
+                        default:
+                                return null;
+                }
+        }
         public void removeDuplicate() {
                 systemIntegrationsRepository.deleteDuplicateProviders();
         }
@@ -1529,3 +1955,4 @@ public class MasterSeeder implements CommandLineRunner {
                 seedDraftWorkflows();
         }
 }
+

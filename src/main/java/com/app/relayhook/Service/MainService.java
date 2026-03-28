@@ -479,6 +479,7 @@ public class MainService {
                 integration.getImage(),
                 integration.getCategory(),
                 integration.getAuthPayload(),
+                integration.getCredentialsForAction(),
                 integration.getProvider(),
                 userSlugSet.contains(integration.getProvider())));
     }

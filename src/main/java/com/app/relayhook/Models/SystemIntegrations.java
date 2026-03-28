@@ -44,6 +44,10 @@ public class SystemIntegrations {
     @Column(columnDefinition = "jsonb")
     private Map<String, Object> authPayload;
 
+    @Type(JsonType.class)
+    @Column(columnDefinition = "jsonb")
+    private Map<String, Object> credentialsForAction;
+
     @Column(columnDefinition = "TEXT")
     private String description;
 
