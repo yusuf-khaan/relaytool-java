@@ -82,9 +82,10 @@ public class SecurityConfig {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 
         CorsConfiguration webhookConfig = new CorsConfiguration();
-        webhookConfig.setAllowCredentials(false);
+        webhookConfig.setAllowCredentials(true);
         webhookConfig.setAllowedOriginPatterns(List.of("*"));
         webhookConfig.setAllowedHeaders(List.of("*"));
+        webhookConfig.setExposedHeaders(List.of("*"));
         webhookConfig.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         source.registerCorsConfiguration("/v1/hook/**", webhookConfig);
 
