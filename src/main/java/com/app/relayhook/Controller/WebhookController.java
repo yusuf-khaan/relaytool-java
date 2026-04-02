@@ -26,7 +26,6 @@ import com.app.relayhook.Models.Users;
 import com.app.relayhook.Models.Workflow;
 import com.app.relayhook.Repository.UsersRepository;
 import com.app.relayhook.Repository.WorkflowRepository;
-import com.app.relayhook.SecurityConfig.Cookies;
 import com.app.relayhook.Service.WebhookService;
 import com.app.relayhook.Service.WorkflowExecutorService;
 import com.app.relayhook.Utils.Utils;
@@ -48,40 +47,21 @@ public class WebhookController {
     private final WorkflowRepository workflowRepository;
     private final ObjectMapper objectMapper;
     private final UsersRepository usersRepository;
-    private final Cookies cookies;
 
     @PostMapping({ "hook/{workflowSecretId}" })
     public Object createExecutionOfWorkflow(
             HttpServletRequest request,
             @RequestHeader(value = "RelayToken", required = false) String relaytoken,
             @PathVariable(required = false) String workflowSecretId) throws IOException {
-        Workflow workflow;
-
-        String jwt = cookies.getJwtFromCookie(request);
-        if (jwt != null && !jwt.isBlank()) {
-            Long userId;
-            try {
-                userId = cookies.getUserIdFromCookie(request);
-            } catch (RuntimeException ex) {
-                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid User");
-            }
-
-            if (workflowSecretId == null || workflowSecretId.isBlank()) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "workflowSecretId is required for UI requests");
-            }
-
-            workflow = workflowRepository.findById(Long.parseLong(workflowSecretId))
-                    .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.BAD_REQUEST, "Workflow not found"));
-        } else {
-            if (workflowSecretId == null || workflowSecretId.isBlank()) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "workflowSecretId is required");
-            }
-
-            workflow = workflowRepository.findByWorkflowSecretId(workflowSecretId)
-                    .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.BAD_REQUEST, "Workflow not found"));
+        if (workflowSecretId == null || workflowSecretId.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "workflowSecretId is required");
         }
+        if (relaytoken == null || relaytoken.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "RelayToken header is required to trigger this workflow");
+        }
+
+        Workflow workflow = resolveWorkflow(workflowSecretId);
 
         String contentType = request.getContentType();
         JsonNode payload = null;
@@ -101,19 +81,21 @@ public class WebhookController {
             }
         }
         log.info("Payload: {}", payload);
-        Boolean runWorkflow = workflow.getRunWorkflowWithoutRelaytoken();
-        if (!Boolean.TRUE.equals(runWorkflow)) {
-            if (relaytoken == null || relaytoken.isEmpty()) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST, "RelayToken is required to trigger this workflow");
-            }
-        } else {
-            if (relaytoken == null || relaytoken.isEmpty()) {
-                relaytoken = workflow.getUser().getRelaytoken();
-            }
-        }
         return workflowExecutorService
                 .executeAndPersistWorkflow(workflow, payload, relaytoken);
+    }
+
+    private Workflow resolveWorkflow(String workflowIdentifier) {
+        if (workflowIdentifier.chars().allMatch(Character::isDigit)) {
+            return workflowRepository.findById(Long.parseLong(workflowIdentifier))
+                    .or(() -> workflowRepository.findByWorkflowSecretId(workflowIdentifier))
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST, "Workflow not found"));
+        }
+
+        return workflowRepository.findByWorkflowSecretId(workflowIdentifier)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "Workflow not found"));
     }
 
     @GetMapping("/hook/facebook")

@@ -79,18 +79,26 @@ public class SecurityConfig {
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration config = new CorsConfiguration();
-        config.setAllowCredentials(true);
-        config.setAllowedOrigins(List.of(
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+
+        CorsConfiguration webhookConfig = new CorsConfiguration();
+        webhookConfig.setAllowCredentials(false);
+        webhookConfig.setAllowedOriginPatterns(List.of("*"));
+        webhookConfig.setAllowedHeaders(List.of("*"));
+        webhookConfig.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        source.registerCorsConfiguration("/v1/hook/**", webhookConfig);
+
+        CorsConfiguration appConfig = new CorsConfiguration();
+        appConfig.setAllowCredentials(true);
+        appConfig.setAllowedOrigins(List.of(
                 "http://localhost:4200",
                 "https://relayhook.in",
                 "https://www.relayhook.in"));
-        config.setAllowedHeaders(List.of("*"));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        config.setExposedHeaders(List.of("Authorization", "Set-Cookie"));
+        appConfig.setAllowedHeaders(List.of("*"));
+        appConfig.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        appConfig.setExposedHeaders(List.of("Authorization", "Set-Cookie"));
+        source.registerCorsConfiguration("/**", appConfig);
 
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", config);
         return source;
     }
 
