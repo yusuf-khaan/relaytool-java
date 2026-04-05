@@ -191,9 +191,9 @@ public class MainController {
         return mainService.sendNewPassword(map);
     }
 
-    @GetMapping("/confirm-password-reset")
-    public Map<String, String> confirmPasswordReset(@RequestParam String token , @RequestParam String email){
-        return mainService.confirmPasswordReset(token, email);
+    @PostMapping("/confirm-password-reset")
+    public Map<String, String> confirmPasswordReset(@RequestBody Map<String, String> map){
+        return mainService.confirmPasswordReset(map);
     }
 
     @GetMapping("/me")

@@ -609,7 +609,23 @@ public class MainService {
         return response;
     }
 
-    public Map<String, String> confirmPasswordReset(String token, String inputEmail) {
+    public Map<String, String> confirmPasswordReset(Map<String, String> map) {
+        String token = map.get("token");
+        String inputEmail = map.get("email");
+        String newPassword = map.get("password");
+        String confirmPassword = map.get("confirmPassword");
+
+        if (newPassword == null || newPassword.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "New password is required");
+        }
+        if (newPassword.length() < 8) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Password must be at least 8 characters long");
+        }
+        if (confirmPassword != null && !confirmPassword.isBlank() && !newPassword.equals(confirmPassword)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Passwords do not match");
+        }
+
         jwtUtil.throwErrorOnJwtBlackListedToken(token);
         Claims claims;
         try {
@@ -641,15 +657,14 @@ public class MainService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid password reset link");
         }
 
-        String newPassword = generateRandomPassword(10);
         user.setPassword(passwordEncoder.encode(newPassword));
         usersRepository.save(user);
         blackListedJWTRepository.save(new BlackListedJWT(null, token));
 
         String[] emails = new String[] { user.getEmail() };
-        mailAbs.sendTemplateMail(emails, "Reset Password", "reset-password", Map.of(
+        mailAbs.sendTemplateMail(emails, "Password Changed Successfully", "reset-password", Map.of(
                 "name", user.getUsername(),
-                "newPassword", newPassword));
+                "newPassword", "Your password was updated successfully"));
 
         return Map.of("message", "Password reset successfully");
     }
