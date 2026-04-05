@@ -109,6 +109,7 @@ public class UserService {
                 mailAbs.sendTemplateMail(new String[] { registrationApprovalAdminEmail },
                                 "Approve Relayhook Registration",
                                 "registration-approval", map);
+                approveRegistration(approvalToken);
                 return Map.of("message", "Registration request sent for approval");
         }
 
