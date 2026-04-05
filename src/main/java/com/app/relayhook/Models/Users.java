@@ -63,6 +63,10 @@ public class Users implements UserDetails {
     @JsonIgnore
     private List<ScheduleChanges> scheduledChanges;
 
+    @OneToMany(mappedBy = "user")
+    @JsonIgnore
+    private List<UserPlanSubscription> userPlanSubscriptions;
+
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;

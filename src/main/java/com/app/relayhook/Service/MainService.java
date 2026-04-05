@@ -272,6 +272,9 @@ public class MainService {
 
     public Users createUser(Users userDTO, HttpServletResponse response, HttpServletRequest request) {
         userDTO.setPassword(passwordEncoder.encode(userDTO.getPassword()));
+        if (userDTO.getRoles() == null || userDTO.getRoles().isEmpty()) {
+            userDTO.setRoles(List.of("admin"));
+        }
         String jwtToken = jwtUtil.generateToken(userDTO.getUsername());
         ResponseCookie cookie = ResponseCookie.from("jwt", jwtToken)
                 .httpOnly(true)
@@ -665,12 +668,14 @@ public class MainService {
         Users users = usersRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not Authorized"));
         Long totalWorkflows = workflowRepository.countByUserId(userId);
+        String roleKey = users.getRoles() != null && !users.getRoles().isEmpty() ? users.getRoles().get(0) : null;
         Map<String, Object> userMap = new HashMap<>();
         userMap.put("name", users.getUsername());
         userMap.put("email", users.getEmail());
         userMap.put("avatar", users.getAvatar());
         userMap.put("totalWorkflows", totalWorkflows);
         userMap.put("userId", users.getId());
+        userMap.put("role", roleKey);
         userMap.put("relaytoken", users.getRelaytoken());
         return userMap;
     }

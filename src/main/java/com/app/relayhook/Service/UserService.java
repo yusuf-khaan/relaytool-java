@@ -144,6 +144,7 @@ public class UserService {
                 Users user = new Users();
                 user.setEmail(email);
                 user.setPassword(passwordHash);
+                user.setRoles(List.of("admin"));
                 user.setRelaytoken(generateRandomPassword(20));
                 usersRepository.save(user);
                 blackListedJwtRepository.save(new BlackListedJWT(null, token));
