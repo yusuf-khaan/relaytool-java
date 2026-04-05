@@ -38,6 +38,7 @@ public class PlanSubscriptionService {
     public MasterPlan createMasterPlan(Long userId, Map<String, Object> payload) {
         ensureSuperAdmin(userId);
         MasterPlan plan = new MasterPlan();
+        plan.setCode(requiredString(payload.get("code"), "code is required").toUpperCase());
         applyPlanPayload(plan, payload, true);
 
         masterPlanRepository.findByCodeIgnoreCase(plan.getCode()).ifPresent(existing -> {
